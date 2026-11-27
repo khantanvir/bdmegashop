@@ -8,6 +8,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 use App\Models\BdMegaShop\Order\Order;
 use App\Models\BdMegaShop\Product\ProductNotification;
+use App\Models\Setting\CompanySetting;
+use App\Support\OrderExport;
+use App\Support\OrderReport;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class OrderController extends Controller
 {
@@ -66,38 +70,21 @@ class OrderController extends Controller
         $data['order_menu'] = true;
         $data['all_order_menu'] = true;
 
-        $query = Order::with(['processor', 'orderProducts.product.owner'])->withCount('orderProducts')->orderBy('id', 'desc');
+        $query = OrderReport::filteredQuery($request);
 
-        if ($request->filled('search')) {
-            $search = trim($request->input('search'));
-            $query->where(function ($q) use ($search) {
-                $q->where('order_number', 'like', '%' . $search . '%')
-                  ->orWhere('name', 'like', '%' . $search . '%')
-                  ->orWhere('phone', 'like', '%' . $search . '%')
-                  ->orWhere('email', 'like', '%' . $search . '%');
-            });
-        }
+        $data['orders'] = (clone $query)
+            ->with(['processor', 'orderProducts.product:id,purchase_price,selling_price,price'])
+            ->withCount('orderProducts')
+            ->orderBy('id', 'desc')
+            ->paginate(15)
+            ->withQueryString();
 
-        if ($request->filled('order_status')) {
-            $query->where('order_status', $request->input('order_status'));
-        }
+        // Totals for every order matching the filters (not only the current page)
+        $data['summary'] = OrderReport::summary($query);
 
-        if ($request->filled('payment_status')) {
-            $query->where('payment_status', $request->input('payment_status'));
-        }
-
-        if ($request->filled('date_from')) {
-            $query->whereDate('created_at', '>=', $request->input('date_from'));
-        }
-
-        if ($request->filled('date_to')) {
-            $query->whereDate('created_at', '<=', $request->input('date_to'));
-        }
-
-        $data['orders'] = $query->paginate(15)->withQueryString();
-
-        // Status counters for the summary cards
-        $data['status_counts'] = Order::selectRaw('order_status, COUNT(*) as total')
+        // Status counters respect all other filters, so they match the filtered list
+        $data['status_counts'] = OrderReport::filteredQuery($request, false)
+            ->selectRaw('order_status, COUNT(*) as total')
             ->groupBy('order_status')
             ->pluck('total', 'order_status')
             ->toArray();
@@ -105,12 +92,60 @@ class OrderController extends Controller
 
         $data['order_statuses'] = self::orderStatuses();
         $data['payment_statuses'] = self::paymentStatuses();
+        $data['payment_methods'] = OrderReport::paymentMethods();
         $data['shipping_methods'] = self::shippingMethods();
         $data['delivery_pay_by'] = self::deliveryChargePayBy();
         $data['users'] = \App\Models\User::select('id', 'name', 'email', 'role')->orderBy('name')->get();
+        $data['assigned_user'] = $request->filled('assigned_to') && $request->input('assigned_to') !== 'unassigned'
+            ? $data['users']->firstWhere('id', (int) $request->input('assigned_to'))
+            : null;
+        $data['has_filters'] = collect(OrderReport::FILTER_KEYS)->contains(fn ($k) => $request->filled($k));
         $data['current_user'] = Auth::user();
 
         return view('admin.bdmegashop.order.all_order', $data);
+    }
+
+    /**
+     * Download a one-page A4 PDF invoice with two copies: customer copy + office copy.
+     */
+    public function order_invoice_pdf($id)
+    {
+        $order = Order::with(['orderProducts.product:id,purchase_price,selling_price,price', 'orderAddress', 'processor'])
+            ->where('id', $id)
+            ->first();
+
+        if (!$order) {
+            Session::flash('error', 'Order Not Found');
+            return redirect('order-list');
+        }
+
+        $data = [
+            'order'            => $order,
+            'fin'              => $order->financials(),
+            'company'          => CompanySetting::first(),
+            'order_statuses'   => self::orderStatuses(),
+            'payment_statuses' => self::paymentStatuses(),
+            'shipping_methods' => self::shippingMethods(),
+            'delivery_pay_by'  => self::deliveryChargePayBy(),
+        ];
+
+        return Pdf::loadView('admin.bdmegashop.order.invoice_dual_pdf', $data)
+            ->setPaper('a4', 'portrait')
+            ->download('Order-' . ($order->order_number ?: $order->id) . '.pdf');
+    }
+
+    /**
+     * Export the filtered order list (same filters as the list page) to .xlsx.
+     */
+    public function order_list_export(Request $request)
+    {
+        return OrderExport::download(
+            $request,
+            self::orderStatuses(),
+            self::paymentStatuses(),
+            self::shippingMethods(),
+            self::deliveryChargePayBy()
+        );
     }
 
     public function order_details($id = null)
@@ -229,6 +264,7 @@ class OrderController extends Controller
             'delivery_charge'                   => 'required|numeric|min:0',
             'delivery_charge_pay_by'            => 'nullable|string|in:' . implode(',', array_keys(self::deliveryChargePayBy())),
             'delivery_charge_reference_number'  => 'nullable|string|max:191',
+            'is_delivery_charge_payable'        => 'nullable|in:Yes,No',
         ]);
 
         $order = Order::where('id', $request->input('order_id'))->first();
@@ -237,11 +273,11 @@ class OrderController extends Controller
         }
 
         $deliveryCharge = (float) $request->input('delivery_charge');
-        $subtotal = (float) ($order->subtotal ?? 0);
-        $discount = (float) ($order->discount_amount ?? 0);
-        $total = max(0, $subtotal - $discount + $deliveryCharge);
+        $payable = $request->input('is_delivery_charge_payable', $order->is_delivery_charge_payable ?: 'Yes') !== 'No';
+        $total = Order::computeTotal($order->subtotal ?? 0, $order->discount_amount ?? 0, $deliveryCharge, $payable);
 
         $order->delivery_charge = number_format($deliveryCharge, 2, '.', '');
+        $order->is_delivery_charge_payable = $payable ? 'Yes' : 'No';
         $order->delivery_charge_pay_by = $request->input('delivery_charge_pay_by');
         $order->delivery_charge_reference_number = $request->input('delivery_charge_reference_number');
         $order->total = number_format($total, 2, '.', '');
@@ -249,7 +285,7 @@ class OrderController extends Controller
         $order->save();
 
         $userName = Auth::user()->name ?? 'Admin';
-        $desc = 'Delivery charge for Order #' . ($order->order_number ?? $order->id) . ' updated to BDT ' . number_format($deliveryCharge, 2) . ' (New grand total: BDT ' . number_format($total, 2) . ') by ' . $userName . '.';
+        $desc = 'Delivery charge for Order #' . ($order->order_number ?? $order->id) . ' updated to BDT ' . number_format($deliveryCharge, 2) . ($payable ? ' (payable by customer)' : ' (covered by shop)') . ' (New grand total: BDT ' . number_format($total, 2) . ') by ' . $userName . '.';
 
         ProductNotification::addNotification(
             'Order Delivery Charge Updated',
@@ -265,6 +301,7 @@ class OrderController extends Controller
                 'key' => 200,
                 'val' => 'Delivery charge updated. New total: BDT ' . number_format($total, 2),
                 'delivery_charge' => number_format($deliveryCharge, 2),
+                'is_delivery_charge_payable' => $order->is_delivery_charge_payable,
                 'total' => number_format($total, 2),
             ],
         ]);

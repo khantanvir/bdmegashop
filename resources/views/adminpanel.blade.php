@@ -8,16 +8,16 @@
     <meta name='viewport' content='width=device-width, initial-scale=1.0'>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="csrf-token" content="{{ csrf_token() }}" />
-    <title> {{ (!empty($page_title))?$page_title:'UKMC | Dashboard' }} </title>
-    <meta name="Description" content="Bootstrap Responsive Admin Web Dashboard HTML5 Template">
-    <meta name="Author" content="Wcsrm Software Private Limited">
+    <title> {{ (!empty($page_title))?$page_title:'BD Mega Shop | Admin Dashboard' }} </title>
+    <meta name="Description" content="BD Mega Shop - Admin Dashboard">
+    <meta name="Author" content="BD Mega Shop">
 	<meta name="keywords" content="bootstrap template, admin panel bootstrap, bootstrap dashboard, admin, admin dashboard template, dashboard template, html css templates, dashboard, template dashboard,  bootstrap dashboard template, dashboard html css, bootstrap admin dashboard,  bootstrap admin, dashboard template, bootstrap5 admin template">
     
     <!-- Favicon -->
     <link rel="icon" href="{{ asset('admin/assets/images/brand-logos/favicon.ico') }}" type="image/x-icon">
     
     <!-- Choices JS -->
-    <script src="{{ asset('admin/assets/libs/choices.js') }}/public/assets/scripts/choices.min.js') }}"></script>
+    <script src="{{ asset('admin/assets/libs/choices.js/public/assets/scripts/choices.min.js') }}"></script>
 
     <!-- Main Theme Js -->
     <script src="{{ asset('admin/assets/js/main.js') }}"></script>
@@ -43,15 +43,18 @@
     <link rel="stylesheet" href="{{ asset('admin/assets/libs/@simonwep/pickr/themes/nano.min.css') }}">
 
     <!-- Choices Css -->
-    <link rel="stylesheet" href="{{ asset('admin/assets/libs/choices.js') }}/public/assets/styles/choices.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin/assets/libs/choices.js/public/assets/styles/choices.min.css') }}">
 
     <!-- FlatPickr CSS -->
     <link rel="stylesheet" href="{{ asset('admin/assets/libs/flatpickr/flatpickr.min.css') }}">
 
     <!-- Auto Complete CSS -->
-    <link rel="stylesheet" href="{{ asset('admin/assets/libs/@tarekraafat/autocomplete.js') }}/css/autoComplete.css') }}">
+    <link rel="stylesheet" href="{{ asset('admin/assets/libs/@tarekraafat/autocomplete.js/css/autoComplete.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/izitoast/1.4.0/css/iziToast.css" integrity="sha512-DIW4FkYTOxjCqRt7oS9BFO+nVOwDL4bzukDyDtMO7crjUZhwpyrWBFroq+IqRe6VnJkTpRAS6nhDvf0w+wHmxg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
+    <!-- BD Mega Shop brand & dashboard styles -->
+    <link href="{{ asset('admin/assets/css/bms-admin.css') }}?v=1" rel="stylesheet">
+    @stack('styles')
 
 </head>
 
@@ -82,16 +85,14 @@
 
 
         <!-- Footer Start -->
-<footer class="footer mt-auto py-3 bg-white text-center">
-    <div class="container">
-        <span class="text-muted"> Copyright © <span id="year"></span> <a
-                href="javascript:void(0);" class="text-dark fw-medium">Zynix</a>.
-            Designed with <span class="bi bi-heart-fill text-danger"></span> by <a href="https://wcsrm.com/" target="_blank">
-                <span class="fw-medium text-primary">Spruko</span>
-            </a> All
-            rights
-            reserved
+<footer class="footer mt-auto py-3 bg-white bms-footer">
+    <div class="container-fluid d-flex flex-wrap align-items-center justify-content-between gap-2 px-4">
+        <span class="text-muted fs-13">
+            &copy; <span id="year"></span>
+            <span class="bms-brand-name"><span class="bms-bd">BD</span>Mega Shop</span>.
+            All rights reserved.
         </span>
+        <span class="text-muted fs-12">Admin Console</span>
     </div>
 </footer>
 <!-- Footer End -->
@@ -141,7 +142,7 @@
 <script src="{{ asset('admin/assets/js/simplebar.js') }}"></script>
 
 <!-- Auto Complete JS -->
-<script src="{{ asset('admin/assets/libs/@tarekraafat/autocomplete.js') }}/autoComplete.min.js') }}"></script>
+<script src="{{ asset('admin/assets/libs/@tarekraafat/autocomplete.js/autoComplete.min.js') }}"></script>
 
 <!-- Color Picker JS -->
 <script src="{{ asset('admin/assets/libs/@simonwep/pickr/pickr.es5.min.js') }}"></script>
@@ -153,8 +154,6 @@
     <!-- Apex Charts JS -->
     <script src="{{ asset('admin/assets/libs/apexcharts/apexcharts.min.js') }}"></script>
 
-    <!-- Podcast dashboard -->
-    <script src="{{ asset('admin/assets/js/podcast-dashboard.js') }}"></script>
     <script src="{{ asset('admin/assets/js/tagify.js') }}"></script>
 
     <!-- Custom JS -->
@@ -166,7 +165,6 @@
 <script src="{{ asset('web/js/iziToast.js') }}"></script>
 <link rel="stylesheet" type="text/css" href="{{ asset('web/css/toastr.css') }}">
 <script src="{{ asset('web/js/toastr.js') }}"></script>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script type="text/javascript">
 $.ajaxSetup({
     headers: {
@@ -228,6 +226,7 @@ $.ajaxSetup({
             toastr.warning("{{ session('warning') }}");
     @endif
 </script>
+@stack('scripts')
 
 
 

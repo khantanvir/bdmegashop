@@ -23,7 +23,55 @@
     if ($galleryImages->isEmpty()) {
         $galleryImages->push(asset('bdmegashop/dist/images/product-deatils/1-big-mage.jpg'));
     }
+
+    // ---- SEO structured data (Product + BreadcrumbList) ----
+    $seoProductUrl = url('details/' . ($product->slug ?: $product->id));
+    $seoDesc = trim(preg_replace('/\s+/', ' ', strip_tags(html_entity_decode($product->description ?: $product->long_description ?: ''))));
+    $seoProductLd = array_filter([
+        '@context' => 'https://schema.org',
+        '@type' => 'Product',
+        'name' => $product->title,
+        'image' => $galleryImages->all(),
+        'description' => $seoDesc !== '' ? \Illuminate\Support\Str::limit($seoDesc, 5000) : null,
+        'sku' => $product->product_code ?: (string) $product->id,
+        'mpn' => $product->product_code ?: null,
+        'category' => optional($product->category)->title,
+        'brand' => optional($product->brand)->title
+            ? ['@type' => 'Brand', 'name' => $product->brand->title]
+            : null,
+        'countryOfOrigin' => $product->origin ?: null,
+        'offers' => [
+            '@type' => 'Offer',
+            'url' => $seoProductUrl,
+            'priceCurrency' => config('seo.currency'),
+            'price' => number_format($sellPrice, 2, '.', ''),
+            'availability' => ($current_stock ?? 0) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            'itemCondition' => 'https://schema.org/NewCondition',
+            'seller' => ['@id' => url('/') . '#organization'],
+        ],
+    ]);
+
+    $seoCrumbs = [['name' => 'Home', 'url' => url('/')], ['name' => 'Products', 'url' => url('products')]];
+    if ($product->category) {
+        $seoCrumbs[] = ['name' => $product->category->title, 'url' => url('products?category=' . $product->category->id)];
+    }
+    $seoCrumbs[] = ['name' => $product->title, 'url' => $seoProductUrl];
+    $seoBreadcrumbLd = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => collect($seoCrumbs)->values()->map(fn ($c, $i) => [
+            '@type' => 'ListItem',
+            'position' => $i + 1,
+            'name' => $c['name'],
+            'item' => $c['url'],
+        ])->all(),
+    ];
 @endphp
+
+@push('seo')
+    <script type="application/ld+json">{!! json_encode($seoProductLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    <script type="application/ld+json">{!! json_encode($seoBreadcrumbLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+@endpush
 
 <style>
     /* ============================================================
@@ -1412,13 +1460,7 @@
                         <div class="bms-trust-pill">
                             <span class="bms-trust-pill-icon"><i class="fas fa-shipping-fast"></i></span>
                             <div class="bms-trust-pill-text">
-                                <strong>
-                                    @if(!is_null($product->shipping_charge) && (float) $product->shipping_charge > 0)
-                                        Shipping: BDT {{ $product->shipping_charge }}
-                                    @else
-                                        Fast Delivery
-                                    @endif
-                                </strong>
+                                <strong>Delivery: Dhaka ৳60 | Outside ৳120</strong>
                                 <span>2–3 Days Nationwide</span>
                             </div>
                         </div>

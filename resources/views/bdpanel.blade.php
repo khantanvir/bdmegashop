@@ -7,6 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ (!empty($page_title)) ? $page_title : 'BD Mega Shop | Online Shopping in Bangladesh' }}</title>
+    @include('bdmegashop.partials.seo')
     <link rel="stylesheet" href="{{ asset('bdmegashop/dist/main.css') }}">
     <style>
         :root {
@@ -806,6 +807,43 @@
             background: #f7faf8;
         }
 
+        .cart-delivery-zone {
+            margin-bottom: 12px;
+        }
+        .cart-delivery-zone-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #2f3d36;
+            margin-bottom: 6px;
+        }
+        .cart-delivery-zone-options {
+            display: flex;
+            gap: 8px;
+        }
+        .cart-zone-option {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            padding: 8px 10px;
+            border: 1px solid #dbe5df;
+            border-radius: 8px;
+            font-size: 12.5px;
+            color: #48564f;
+            cursor: pointer;
+            background: #fff;
+        }
+        .cart-zone-option.active {
+            border-color: #0b7a3d;
+            background: #eef8f1;
+            color: #0b7a3d;
+            font-weight: 600;
+        }
+        .cart-zone-option input {
+            margin: 0;
+            accent-color: #0b7a3d;
+        }
         .cart-calc-row {
             display: flex;
             justify-content: space-between;
@@ -1288,6 +1326,22 @@
         </div>
 
         <div class="cart-sidebar-footer" id="cartSidebarFooter">
+            @php
+                $bagDeliveryZone = \App\Support\DeliveryCharge::currentZone();
+            @endphp
+            <div class="cart-delivery-zone">
+                <div class="cart-delivery-zone-title">Delivery Area</div>
+                <div class="cart-delivery-zone-options">
+                    @foreach(\App\Support\DeliveryCharge::zones() as $zoneKey => $zone)
+                        <label class="cart-zone-option {{ $bagDeliveryZone === $zoneKey ? 'active' : '' }}" data-zone="{{ $zoneKey }}">
+                            <input type="radio" name="cart_delivery_zone" value="{{ $zoneKey }}"
+                                {{ $bagDeliveryZone === $zoneKey ? 'checked' : '' }}
+                                onchange="setDeliveryZone(this.value)">
+                            <span>{{ $zone['label'] }} (৳{{ $zone['charge'] }})</span>
+                        </label>
+                    @endforeach
+                </div>
+            </div>
             <div class="cart-calc-row">
                 <span>Subtotal</span>
                 <strong id="cartSubtotalAmount">BDT 0.00</strong>
@@ -1498,6 +1552,12 @@
             $('#cartShippingAmount').text(formatBDT(data.shipping));
             $('#cartTotalAmount').text(formatBDT(data.total));
 
+            if (data.delivery_zone) {
+                $('input[name="cart_delivery_zone"][value="' + data.delivery_zone + '"]').prop('checked', true);
+                $('.cart-zone-option').removeClass('active');
+                $('.cart-zone-option[data-zone="' + data.delivery_zone + '"]').addClass('active');
+            }
+
             var body = $('#cartSidebarBody');
             if (!data.items || data.items.length === 0) {
                 body.html(
@@ -1600,6 +1660,17 @@
                 if (res && res.status === 'success') {
                     renderCartSidebar(res);
                     showToast('Item removed from bag.');
+                }
+            });
+        }
+
+        function setDeliveryZone(zone) {
+            $.post('{{ route("cart.delivery_zone") }}', { delivery_zone: zone }, function (res) {
+                if (res && res.status === 'success') {
+                    renderCartSidebar(res);
+                    if (typeof onDeliveryZoneChanged === 'function') {
+                        onDeliveryZoneChanged(res);
+                    }
                 }
             });
         }

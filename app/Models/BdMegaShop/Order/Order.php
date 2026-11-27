@@ -32,6 +32,68 @@ class Order extends Model
     }
 
     /**
+     * Yes (default) = customer pays the delivery charge; No = shop covers it.
+     */
+    public function isDeliveryChargePayable(): bool
+    {
+        return ($this->is_delivery_charge_payable ?? 'Yes') !== 'No';
+    }
+
+    /**
+     * Grand total the customer pays: subtotal - discount (+ delivery charge when customer-payable).
+     */
+    public static function computeTotal($subtotal, $discount, $deliveryCharge, bool $deliveryPayable): float
+    {
+        return max(0, (float) $subtotal - (float) $discount + ($deliveryPayable ? (float) $deliveryCharge : 0));
+    }
+
+    /**
+     * Benefit of one order line: (Selling Price - Purchase Price) * Quantity, never negative.
+     */
+    public static function itemBenefit($item): float
+    {
+        $product = $item->product;
+        $unitPrice = floatval($item->unit_price ?? ($product->selling_price ?? $product->price ?? 0));
+        $purchasePrice = floatval($product->purchase_price ?? 0);
+        $qty = max(1, intval($item->quantity ?? 1));
+
+        return max(0, $unitPrice - $purchasePrice) * $qty;
+    }
+
+    /**
+     * Financial breakdown used by the order list, summary cards, XLSX export and office invoice copy.
+     * Expects orderProducts.product to be eager loaded to avoid N+1 queries.
+     */
+    public function financials(): array
+    {
+        $benefit = 0;
+        foreach ($this->orderProducts as $item) {
+            $benefit += self::itemBenefit($item);
+        }
+
+        $deliveryCharge = (float) ($this->delivery_charge ?? 0);
+        $payable = $this->isDeliveryChargePayable();
+        $shopDeliveryCost = $payable ? 0 : $deliveryCharge;
+        $discount = (float) ($this->discount_amount ?? 0);
+        $commission = $this->order_processing_by ? (float) ($this->processing_amount ?? 0) : 0;
+        $percentage = (float) (($this->processing_percentage !== null && $this->processing_percentage !== '') ? $this->processing_percentage : 25);
+
+        return [
+            'subtotal'             => (float) ($this->subtotal ?? 0),
+            'discount'             => $discount,
+            'delivery_charge'      => $deliveryCharge,
+            'delivery_payable'     => $payable,
+            'shop_delivery_cost'   => $shopDeliveryCost,
+            'total'                => (float) ($this->total ?? 0),
+            'benefit'              => round($benefit, 2),
+            'commission_pct'       => $percentage,
+            'commission'           => round($commission, 2),
+            'commission_paid'      => ($this->is_paid_processing_amount ?? 'No') === 'Yes',
+            'net_benefit'          => round($benefit - $discount - $commission - $shopDeliveryCost, 2),
+        ];
+    }
+
+    /**
      * Calculate order processing benefit and percentage commission.
      *
      * Rule:

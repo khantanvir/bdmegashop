@@ -9,6 +9,7 @@ use App\Http\Controllers\admin\setting\SettingController;
 use App\Http\Controllers\admin\user\UserController;
 use App\Http\Controllers\admin\bdmegashop\order\OrderController;
 use App\Http\Controllers\admin\bdmegashop\order\AdminOrderController;
+use App\Http\Controllers\admin\bdmegashop\category\CategoryController;
 
 
 Route::middleware(['menu.access'])->group(function () {
@@ -25,11 +26,25 @@ Route::middleware(['menu.access'])->group(function () {
         Route::controller(OrderController::class)->group(function () {
 
             Route::get('/order-list', 'order_list')->name('order_list');
+            Route::get('/order-list/export', 'order_list_export')->name('order_list_export');
+            Route::get('/order-invoice-pdf/{id}', 'order_invoice_pdf')->name('order_invoice_pdf');
             Route::get('/order-details/{id?}', 'order_details')->name('order_details');
             Route::post('/order-status-update', 'order_status_update')->name('order_status_update');
             Route::post('/order-delivery-charge-update', 'order_delivery_charge_update')->name('order_delivery_charge_update');
             Route::get('/order-processing-info/{id}', 'order_processing_info')->name('order_processing_info');
             Route::post('/order-processing-update', 'order_processing_update')->name('order_processing_update');
+        });
+        Route::controller(CategoryController::class)->group(function () {
+            // Categories
+            Route::get('product-categories/{id?}', 'categories')->name('product_categories');
+            Route::post('product-category-store', 'store_category')->name('product_category_store');
+            Route::post('product-category-status-change', 'category_status_change')->name('product_category_status_change');
+            Route::post('product-category-delete', 'delete_category')->name('product_category_delete');
+            // Sub categories
+            Route::get('product-sub-categories/{id?}', 'sub_categories')->name('product_sub_categories');
+            Route::post('product-sub-category-store', 'store_sub_category')->name('product_sub_category_store');
+            Route::post('product-sub-category-status-change', 'sub_category_status_change')->name('product_sub_category_status_change');
+            Route::post('product-sub-category-delete', 'delete_sub_category')->name('product_sub_category_delete');
         });
         Route::controller(ProductController::class)->group(function () {
             Route::get('/create-product/{id?}', 'create_product')->name('create_product');

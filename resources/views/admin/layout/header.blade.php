@@ -3,12 +3,7 @@
         <div class="header-content-left">
             <div class="header-element">
                 <div class="horizontal-logo">
-                    <a href="index.html" class="header-logo">
-                        <img src="{{ asset('admin/assets/images/brand-logos/desktop-logo.png') }}" alt="logo" class="desktop-logo">
-                        <img src="{{ asset('admin/assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="toggle-logo">
-                        <img src="{{ asset('admin/assets/images/brand-logos/desktop-dark.png') }}" alt="logo" class="desktop-dark">
-                        <img src="{{ asset('admin/assets/images/brand-logos/toggle-dark.png') }}" alt="logo" class="toggle-dark">
-                    </a>
+                    @include('admin.layout.brand')
                 </div>
             </div>
             <div class="header-element">
@@ -504,7 +499,7 @@
                     aria-labelledby="mainHeaderProfile">
                     <li>
                         <div class="py-2 px-3 text-center"> <span class="fw-semibold"> {{ Auth::user()->name ?? '' }} </span> <span
-                                class="d-block fs-12 text-muted">Web Administrator</span> </div>
+                                class="d-block fs-12 text-muted">{{ ucfirst(Auth::user()->role ?? 'Administrator') }} · BD Mega Shop</span> </div>
                     </li>
                     <li><a class="dropdown-item d-flex align-items-center" href="#"><i
                                 class="ti ti-user text-primary me-2 fs-16"></i>Profile</a>

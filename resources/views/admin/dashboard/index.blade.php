@@ -1,889 +1,453 @@
 @extends('adminpanel')
 @section('admincontent')
+@php
+    $tk = fn ($v) => '৳' . number_format((float) $v, 0);
+    $statusColors = [
+        'pending'           => 'warning',
+        'confirmed'         => 'info',
+        'processing'        => 'primary',
+        'handed_to_courier' => 'secondary',
+        'on_the_way'        => 'teal',
+        'delivered'         => 'success',
+        'cancelled'         => 'danger',
+        'returned'          => 'dark',
+    ];
+    $paymentColors = [
+        'paid'           => 'success',
+        'unpaid'         => 'warning',
+        'partially_paid' => 'info',
+        'failed'         => 'danger',
+        'refunded'       => 'secondary',
+    ];
+    $trend = function ($g) {
+        if ($g === null) return '<span class="bms-trend flat"><i class="ri-subtract-line"></i>No data</span>';
+        $cls  = $g > 0 ? 'up' : ($g < 0 ? 'down' : 'flat');
+        $icon = $g > 0 ? 'ri-arrow-up-line' : ($g < 0 ? 'ri-arrow-down-line' : 'ri-subtract-line');
+        return '<span class="bms-trend ' . $cls . '"><i class="' . $icon . '"></i>' . abs($g) . '%</span>';
+    };
+    $hour = now()->hour;
+    $greeting = $hour < 12 ? 'Good morning' : ($hour < 17 ? 'Good afternoon' : 'Good evening');
+    $isAdmin = Auth::check() && Auth::user()->role == 'admin';
+@endphp
+
 <div class="container-fluid">
 
-    <!-- Start::page-header -->
+    <!-- Page header -->
     <div class="my-4 page-header-breadcrumb d-flex align-items-center justify-content-between flex-wrap gap-2">
         <div>
-            <h1 class="page-title fw-semibold fs-18 mb-2">Podcast</h1>
+            <h1 class="page-title fw-bold fs-20 mb-1">Dashboard</h1>
             <ol class="breadcrumb mb-0">
-                <li class="breadcrumb-item">
-                    <a href="javascript:void(0);">
-                         Dashboards
-                    </a>
-                </li>
-                <li class="breadcrumb-item active" aria-current="page">Podcast</li>
+                <li class="breadcrumb-item"><a href="{{ url('dashboard') }}">BD Mega Shop</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Overview</li>
             </ol>
         </div>
-        <div>
-            <button class="btn btn-primary-light btn-wave me-2 waves-effect waves-light">
-                <i class="bx bx-crown align-middle"></i> Plan Upgrade
-            </button>
-            <button class="btn btn-secondary-light btn-wave me-0 waves-effect waves-light">
-                <i class="ri-upload-cloud-line align-middle"></i> Export Report
-            </button>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-light text-muted border fs-12 fw-medium px-3 py-2">
+                <i class="ri-calendar-line me-1"></i>{{ now()->format('l, d M Y') }}
+            </span>
+            @if ($isAdmin)
+            <a href="{{ url('order-list') }}" class="btn btn-primary btn-wave">
+                <i class="ri-file-list-3-line me-1 align-middle"></i>View Orders
+            </a>
+            @endif
         </div>
     </div>
-    <!-- End::page-header -->
 
-    <!-- Start Row-1 -->
+    <!-- Welcome banner -->
     <div class="row">
-        <div class="col-xxl-6">
-            <div class="card custom-card overflow-hidden podcast-banner">
-                <div class="card-body p-5">
-                    <div class="row">
-                        <div class="col-xl-9 my-auto">
-                            <h3 class="fw-semibold text-fixed-white">
-                                Exploring Music Distribution Options
-                            </h3>
-                            <span class="d-block text-fixed-white op-8 fw-meidum fs-15 mb-4">Dive into an array of music distribution platforms tailored to amplify your podcast's unique sound. Explore innovative avenues.</span>
-                            <div class="d-flex align-items-center gap-4 mb-5">
-                                <a href="javascript:void(0);" class="fs-13 op-8 fw-semibold d-flex align-items-center gap-2 text-fixed-white"><i class="ri-play-circle-fill text-primary fs-5 align-middle lh-1"></i>18,000 Plays</a>
-                                <a href="javascript:void(0);" class="fs-13 op-8 fw-semibold d-flex align-items-center gap-2 text-fixed-white"><i class="ri-customer-service-fill text-primary fs-5 align-middle lh-1"></i>265 Currently Listening</a>
+        <div class="col-12">
+            <div class="card custom-card bms-welcome mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-7">
+                            <span class="bms-pill d-inline-block mb-3"><i class="ri-store-2-line me-1"></i>BD Mega Shop · Store Overview</span>
+                            <h2 class="mb-2">{{ $greeting }}, {{ Auth::user()->name ?? 'Admin' }} 👋</h2>
+                            <p class="bms-welcome-sub fs-15 mb-4">
+                                You have <strong class="text-white">{{ $pending_orders }}</strong> pending
+                                {{ \Illuminate\Support\Str::plural('order', $pending_orders) }} waiting for action and
+                                <strong class="text-white">{{ $today_orders }}</strong> new {{ \Illuminate\Support\Str::plural('order', $today_orders) }} today.
+                            </p>
+                            @if ($isAdmin)
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="{{ url('admin-sale') }}" class="btn btn-light"><i class="ri-shopping-cart-2-line me-1"></i>New POS Sale</a>
+                                <a href="{{ url('create-product') }}" class="btn btn-outline-light"><i class="ri-add-line me-1"></i>Add Product</a>
                             </div>
-                            <div class="btn-list">
-                                <button type="button" class="btn btn-primary"><i class="ri-headphone-line me-2"></i> Listen Now</button>
-                                <button type="button" class="btn btn-outline-primary"><i class="ri-heart-3-line me-2"></i>Add To Favourites</button>
-                            </div>
+                            @endif
                         </div>
-                        <div class="col-xl-3 my-auto">
+                        <div class="col-lg-5">
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="bms-pill d-block text-center py-3">
+                                        <div class="fs-12 fw-medium opacity-75 text-uppercase">This Month</div>
+                                        <div class="fs-20 fw-bold">{{ $tk($month_revenue) }}</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bms-pill d-block text-center py-3">
+                                        <div class="fs-12 fw-medium opacity-75 text-uppercase">Avg. Order</div>
+                                        <div class="fs-20 fw-bold">{{ $tk($avg_order_value) }}</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-xxl-3 col-xl-6">
-            <div class="card custom-card">
-                <div class="card-header justify-content-between">
-                    <div class="card-title">Top Podcasters</div>
-                    <button class="btn btn-light btn-sm" type="button">View All</button>
-                </div>
+    </div>
+
+    <!-- KPI cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-xxl-3 col-md-6">
+            <div class="card custom-card bms-card bms-kpi h-100 mb-0">
                 <div class="card-body">
-                    <ul class="list-unstyled podcasters">
-                        <li>
-                            <div class="d-flex align-items-center flex-wrap">
-                                <div class="me-2 lh-1">
-                                    <span class="avatar avatar-sm avatar-rounded">
-                                        <img src="{{ asset('admin/assets/images/faces/10.jpg') }}" alt="">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <span class="fs-14 d-block mb-0 fw-semibold">Amanda Nanes</span>
-                                    <span class="text-muted fs-12">2,52,525 Followers</span>
-                                </div>
-                                <div>
-                                    <button type="button" class="btn btn-sm btn-primary-light">Follow</button>
-                                </div>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="d-flex align-items-center flex-wrap">
-                                <div class="me-2 lh-1">
-                                    <span class="avatar avatar-sm avatar-rounded">
-                                        <img src="{{ asset('admin/assets/images/faces/1.jpg') }}" alt="">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <span class="fs-14 d-block mb-0 fw-semibold">Charles Achilles</span>
-                                    <span class="text-muted fs-12">12,563 Followers</span>
-                                </div>
-                                <div>
-                                    <button type="button" class="btn btn-sm btn-primary-light">Follow</button>
-                                </div>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="d-flex align-items-center flex-wrap">
-                                <div class="me-2 lh-1">
-                                    <span class="avatar avatar-sm avatar-rounded">
-                                        <img src="{{ asset('admin/assets/images/faces/2.jpg') }}" alt="">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <span class="fs-14 d-block mb-0 fw-semibold">Julia Camo</span>
-                                    <span class="text-muted fs-12">2,52,525 Followers</span>
-                                </div>
-                                <div>
-                                    <button type="button" class="btn btn-sm btn-primary-light">Follow</button>
-                                </div>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="d-flex align-items-center flex-wrap">
-                                <div class="me-2 lh-1">
-                                    <span class="avatar avatar-sm avatar-rounded">
-                                        <img src="{{ asset('admin/assets/images/faces/3.jpg') }}" alt="">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <span class="fs-14 d-block mb-0 fw-semibold">Json Taylor</span>
-                                    <span class="text-muted fs-12">2,52,525 Followers</span>
-                                </div>
-                                <div>
-                                    <button type="button" class="btn btn-sm btn-primary-light">Follow</button>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
+                    <div class="d-flex align-items-start justify-content-between mb-3">
+                        <div>
+                            <div class="bms-kpi-label mb-1">Total Revenue</div>
+                            <div class="bms-kpi-value">{{ $tk($total_revenue) }}</div>
+                        </div>
+                        <span class="bms-kpi-icon bg-primary-transparent text-primary"><i class="ri-money-dollar-circle-line"></i></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 fs-12 text-muted">
+                        {!! $trend($revenue_growth) !!} <span>vs last month</span>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="col-xxl-3 col-xl-6">
-            <div class="card custom-card">
+        <div class="col-xxl-3 col-md-6">
+            <div class="card custom-card bms-card bms-kpi h-100 mb-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-start justify-content-between mb-3">
+                        <div>
+                            <div class="bms-kpi-label mb-1">Total Orders</div>
+                            <div class="bms-kpi-value">{{ number_format($total_orders) }}</div>
+                        </div>
+                        <span class="bms-kpi-icon bg-secondary-transparent text-secondary"><i class="ri-shopping-bag-3-line"></i></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 fs-12 text-muted">
+                        {!! $trend($orders_growth) !!} <span>{{ $month_orders }} this month</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-3 col-md-6">
+            <div class="card custom-card bms-card bms-kpi h-100 mb-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-start justify-content-between mb-3">
+                        <div>
+                            <div class="bms-kpi-label mb-1">Products</div>
+                            <div class="bms-kpi-value">{{ number_format($total_products) }}</div>
+                        </div>
+                        <span class="bms-kpi-icon bg-success-transparent text-success"><i class="ri-archive-2-line"></i></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 fs-12 text-muted">
+                        <span class="bms-trend up"><i class="ri-checkbox-circle-line"></i>{{ number_format($active_products) }}</span>
+                        <span>active listings</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-3 col-md-6">
+            <div class="card custom-card bms-card bms-kpi h-100 mb-0">
+                <div class="card-body">
+                    <div class="d-flex align-items-start justify-content-between mb-3">
+                        <div>
+                            <div class="bms-kpi-label mb-1">Customers</div>
+                            <div class="bms-kpi-value">{{ number_format($total_customers) }}</div>
+                        </div>
+                        <span class="bms-kpi-icon bg-warning-transparent text-warning"><i class="ri-group-line"></i></span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 fs-12 text-muted">
+                        <span class="bms-trend {{ $month_customers > 0 ? 'up' : 'flat' }}"><i class="ri-user-add-line"></i>{{ $month_customers }}</span>
+                        <span>new this month</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart + status -->
+    <div class="row g-3 mb-4">
+        <div class="col-xxl-8 col-xl-7">
+            <div class="card custom-card bms-card h-100 mb-0">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="card-title mb-0">Sales Overview</div>
+                        <span class="text-muted fs-12">Revenue and orders over the last 12 months</span>
+                    </div>
+                    <span class="badge bg-primary-transparent">{{ $tk(array_sum($chart['revenue'])) }}</span>
+                </div>
+                <div class="card-body">
+                    <div id="bms-sales-chart" style="min-height: 320px;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xxl-4 col-xl-5">
+            <div class="card custom-card bms-card h-100 mb-0">
                 <div class="card-header">
-                    <div class="card-title">
-                         Recently Played
+                    <div>
+                        <div class="card-title mb-0">Order Status</div>
+                        <span class="text-muted fs-12">{{ number_format($total_orders) }} orders in total</span>
                     </div>
                 </div>
                 <div class="card-body">
-                    <ul class="list-unstyled podcast-recently-played-list">
-                        <li>
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="lh-1">
-                                    <span class="avatar avatar-md">
-                                        <img src="{{ asset('admin/assets/images/media/media-61.jpg') }}" alt="">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <a href="javascript:void(0);" class="fw-semibold">Tech Talk</a>
-                                    <span class="d-block fs-13 text-muted">John Smith</span>
-                                </div>
-                                <div class="text-end">
-                                    <a href="javascript:void(0);" class="fw-medium text-gray-3"><i class="ri-heart-fill fs-18 lh-1 text-gray-3"></i></a>
-                                    <span class="d-block fs-13 text-muted">45 Mins</span>
-                                </div>
+                    @foreach ($order_statuses as $key => $label)
+                        @php
+                            $count = $status_counts[$key] ?? 0;
+                            $pct = $total_orders > 0 ? round($count / $total_orders * 100) : 0;
+                            $color = $statusColors[$key] ?? 'primary';
+                        @endphp
+                        <div class="bms-status-row">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fs-13 fw-medium">
+                                    <i class="ri-checkbox-blank-circle-fill text-{{ $color }} fs-10 me-1"></i>{{ $label }}
+                                </span>
+                                <span class="fs-13"><strong>{{ $count }}</strong> <span class="text-muted fs-12">· {{ $pct }}%</span></span>
                             </div>
-                        </li>
-                        <li>
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="lh-1">
-                                    <span class="avatar avatar-md">
-                                        <img src="{{ asset('admin/assets/images/media/media-59.jpg') }}" alt="">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <a href="javascript:void(0);" class="fw-semibold">Science Explorers</a>
-                                    <span class="d-block fs-13 text-muted">Emily Johnson</span>
-                                </div>
-                                <div class="text-end">
-                                    <a href="javascript:void(0);" class="fw-medium text-danger"><i class="ri-heart-fill fs-18 lh-1"></i></a>
-                                    <span class="d-block fs-13 text-muted">30 Mins</span>
-                                </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-{{ $color }}" role="progressbar" style="width: {{ $pct }}%"
+                                     aria-valuenow="{{ $pct }}" aria-valuemin="0" aria-valuemax="100"></div>
                             </div>
-                        </li>
-                        <li>
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="lh-1">
-                                    <span class="avatar avatar-md">
-                                        <img src="{{ asset('admin/assets/images/media/media-62.jpg') }}" alt="">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <a href="javascript:void(0);" class="fw-semibold">Business Insights</a>
-                                    <span class="d-block fs-13 text-muted">David Williams</span>
-                                </div>
-                                <div class="text-end">
-                                    <a href="javascript:void(0);" class="fw-medium text-gray-3"><i class="ri-heart-fill fs-18 lh-1 text-gray-3"></i></a>
-                                    <span class="d-block fs-13 text-muted">60 Mins</span>
-                                </div>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="lh-1">
-                                    <span class="avatar avatar-md">
-                                        <img src="{{ asset('admin/assets/images/media/media-71.jpg') }}" alt="">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <a href="javascript:void(0);" class="fw-semibold">Health and Wellness</a>
-                                    <span class="d-block fs-13 text-muted">Michael Brown</span>
-                                </div>
-                                <div class="text-end">
-                                    <a href="javascript:void(0);" class="fw-medium text-gray-3"><i class="ri-heart-fill fs-18 lh-1 text-gray-3"></i></a>
-                                    <span class="d-block fs-13 text-muted">50 Mins</span>
-                                </div>
-                            </div>
-                        </li>
-                    </ul>
+                        </div>
+                    @endforeach
                 </div>
             </div>
         </div>
     </div>
-    <!-- End::Row-1 -->
 
-    <!-- Start::Row-2 -->
-    <div class="row">
-        <div class="col-xl-12">
-            <div class="card custom-card">
-                <div class="card-header justify-content-between">
-                    <div class="card-title">
-                        Categories
+    <!-- Recent orders + top products -->
+    <div class="row g-3 mb-4">
+        <div class="col-xxl-8">
+            <div class="card custom-card bms-card h-100 mb-0">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="card-title mb-0">Recent Orders</div>
+                        <span class="text-muted fs-12">Latest activity in your store</span>
                     </div>
-                    <div class="dropdown">
-                        <a aria-label="anchor" href="javascript:void(0);" class="btn btn-sm btn-light btn-icon" data-bs-toggle="dropdown" aria-expanded="true">
-                            <i class="fe fe-more-vertical"></i>
-                        </a>
-                        <ul class="dropdown-menu" data-popper-placement="bottom-start">
-                            <li><a class="dropdown-item" href="javascript:void(0);">Download</a></li>
-                            <li><a class="dropdown-item" href="javascript:void(0);">Import</a></li>
-                            <li><a class="dropdown-item" href="javascript:void(0);">Export</a></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="card-body">
-                    <div class="row gy-3 personal-favourite-contacts mb-0">
-                        <div class="col">
-                            <div class="d-flex align-items-center bg-light rounded-1 p-2">
-                                <div class="me-2">
-                                    <span class="avatar avatar-lg bg-light p-2">
-                                        <img alt="" src="{{ asset('admin/assets/images/podcast/1.png') }}" class="rounded-0">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <span class="fw-semibold d-block mb-0">Comedy</span>
-                                    <span class="text-muted d-block fs-12 mb-0">250</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="d-flex align-items-center bg-light rounded-1 p-2">
-                                <div class="me-2">
-                                    <span class="avatar avatar-lg bg-light p-2">
-                                        <img alt="" src="{{ asset('admin/assets/images/podcast/2.png') }}" class="rounded-0">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <span class="fw-semibold d-block mb-0">News</span>
-                                    <span class="text-muted d-block fs-12 mb-0">236</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="d-flex align-items-center bg-light rounded-1 p-2">
-                                <div class="me-2">
-                                    <span class="avatar avatar-lg bg-light p-2">
-                                        <img alt="" src="{{ asset('admin/assets/images/podcast/3.png') }}" class="rounded-0">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <span class="fw-semibold d-block mb-0">True Crime</span>
-                                    <span class="text-muted d-block fs-12 mb-0">236</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="d-flex align-items-center bg-light rounded-1 p-2">
-                                <div class="me-2">
-                                    <span class="avatar avatar-lg bg-light p-2">
-                                        <img alt="" src="{{ asset('admin/assets/images/podcast/4.png') }}" class="rounded-0">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <span class="fw-semibold d-block mb-0">Technology</span>
-                                    <span class="text-muted d-block fs-12 mb-0">236</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="d-flex align-items-center bg-light rounded-1 p-2">
-                                <div class="me-2">
-                                    <span class="avatar avatar-lg bg-light p-2">
-                                        <img alt="" src="{{ asset('admin/assets/images/podcast/5.png') }}" class="rounded-0">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <span class="fw-semibold d-block mb-0">Science</span>
-                                    <span class="text-muted d-block fs-12 mb-0">236</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="d-flex align-items-center bg-light rounded-1 p-2">
-                                <div class="me-2">
-                                    <span class="avatar avatar-lg bg-light p-2">
-                                        <img alt="" src="{{ asset('admin/assets/images/podcast/6.png') }}" class="rounded-0">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <span class="fw-semibold d-block mb-0">Education</span>
-                                    <span class="text-muted d-block fs-12 mb-0">236</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="d-flex align-items-center bg-light rounded-1 p-2">
-                                <div class="me-2">
-                                    <span class="avatar avatar-lg bg-light p-2">
-                                        <img alt="" src="{{ asset('admin/assets/images/podcast/7.png') }}" class="rounded-0">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <span class="fw-semibold d-block mb-0">Sports</span>
-                                    <span class="text-muted d-block fs-12 mb-0">236</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col">
-                            <div class="d-flex align-items-center bg-light rounded-1 p-2">
-                                <div class="me-2">
-                                    <span class="avatar avatar-lg bg-light p-2">
-                                        <img alt="" src="{{ asset('admin/assets/images/podcast/8.png') }}" class="rounded-0">
-                                    </span>
-                                </div>
-                                <div class="flex-fill">
-                                    <span class="fw-semibold d-block mb-0">Music</span>
-                                    <span class="text-muted d-block fs-12 mb-0">236</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- End::Row-2 -->
-
-    <!-- Start::Row-3 -->
-    <div class="row">
-        <div class="col-xxl-9">
-            <div class="mb-4 d-flex align-items-center justify-content-between">
-                <h6 class="mb-0 fw-semibold">Most Popular </h6>
-                <div>
-                    <button type="button" class="btn btn-sm btn-primary-light ">View All</button>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xl-6">
-                    <div class="card custom-card">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center">
-                                <img src="{{ asset('admin/assets/images/podcast/11.jpg') }}" alt="img" class="avatar avatar-xxl me-3">
-                                <div class="w-100">
-                                    <div class="d-flex align-items-start justify-content-between mb-4">
-                                        <div>
-                                            <a href="javascript:void(0);"><h6 class="fw-semibold mb-0">Midnight Serenade</h6></a>
-                                            <span class="text-muted fs-12">By Alice Mumbleton</span>
-                                        </div>
-                                        <div class="dropdown">
-                                            <a aria-label="anchor" href="javascript:void(0);" data-bs-toggle="dropdown" class="btn btn-light btn-sm btn-icon">
-                                                <i class="ri-more-2-fill text-muted"></i>
-                                            </a>
-                                            <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Week</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Day</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Year</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex align-items-end justify-content-between flex-wrap gap-2">
-                                        <button aria-label="button" type="button" class="btn btn-primary-transparent btn-sm py-0 px-2">
-                                            <i class="ri-play-fill me-1"></i> Listen Now
-                                        </button>
-                                        <div class="d-flex align-items-center gap-3 lh-1">
-                                            <span class="d-block d-flex align-items-center gap-2 text-muted fs-12 lh-1"><i class="ri-time-line lh-1 align-middle fs-14"></i>2h 32m</span>
-                                            <span class="d-block d-flex align-items-center gap-2 fs-14 fw-semibold lh-1"><i class="ri-volume-up-line lh-1 align-middle fs-14"></i>67,862</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-6">
-                    <div class="card custom-card">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center">
-                                <img src="{{ asset('admin/assets/images/podcast/12.jpg') }}" alt="img" class="avatar avatar-xxl me-3">
-                                <div class="w-100">
-                                    <div class="d-flex align-items-start justify-content-between mb-4">
-                                        <div>
-                                            <a href="javascript:void(0);"><h6 class="fw-semibold mb-0">Electric Dreamscape</h6></a>
-                                            <span class="text-muted fs-12">By Alice Mumbleton</span>
-                                        </div>
-                                        <div class="dropdown">
-                                            <a aria-label="anchor" href="javascript:void(0);" data-bs-toggle="dropdown" class="btn btn-light btn-sm btn-icon">
-                                                <i class="ri-more-2-fill text-muted"></i>
-                                            </a>
-                                            <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Week</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Day</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Year</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex align-items-end justify-content-between flex-wrap gap-2">
-                                        <button aria-label="button" type="button" class="btn btn-primary-transparent btn-sm py-0 px-2">
-                                            <i class="ri-play-fill me-1"></i> Listen Now
-                                        </button>
-                                        <div class="d-flex align-items-center gap-3 lh-1">
-                                            <span class="d-block d-flex align-items-center gap-2 text-muted fs-12 lh-1"><i class="ri-time-line lh-1 align-middle fs-14"></i>2h 32m</span>
-                                            <span class="d-block d-flex align-items-center gap-2 fs-14 fw-semibold lh-1"><i class="ri-volume-up-line lh-1 align-middle fs-14"></i>67,862</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-6">
-                    <div class="card custom-card">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center">
-                                <img src="{{ asset('admin/assets/images/podcast/14.jpg') }}" alt="img" class="avatar avatar-xxl me-3">
-                                <div class="w-100">
-                                    <div class="d-flex align-items-start justify-content-between mb-4">
-                                        <div>
-                                            <a href="javascript:void(0);"><h6 class="fw-semibold mb-0">Whispers in the Wind</h6></a>
-                                            <span class="text-muted fs-12">By Alice Mumbleton</span>
-                                        </div>
-                                        <div class="dropdown">
-                                            <a aria-label="anchor" href="javascript:void(0);" data-bs-toggle="dropdown" class="btn btn-light btn-sm btn-icon">
-                                                <i class="ri-more-2-fill text-muted"></i>
-                                            </a>
-                                            <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Week</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Day</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Year</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex align-items-end justify-content-between flex-wrap gap-2">
-                                        <button aria-label="button" type="button" class="btn btn-primary-transparent btn-sm py-0 px-2">
-                                            <i class="ri-play-fill me-1"></i> Listen Now
-                                        </button>
-                                        <div class="d-flex align-items-center gap-3 lh-1">
-                                            <span class="d-block d-flex align-items-center gap-2 text-muted fs-12 lh-1"><i class="ri-time-line lh-1 align-middle fs-14"></i>2h 32m</span>
-                                            <span class="d-block d-flex align-items-center gap-2 fs-14 fw-semibold lh-1"><i class="ri-volume-up-line lh-1 align-middle fs-14"></i>67,862</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-6">
-                    <div class="card custom-card">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center">
-                                <img src="{{ asset('admin/assets/images/podcast/13.jpg') }}" alt="img" class="avatar avatar-xxl me-3">
-                                <div class="w-100">
-                                    <div class="d-flex align-items-start justify-content-between mb-4">
-                                        <div>
-                                            <a href="javascript:void(0);"><h6 class="fw-semibold mb-0">Serendipity Symphony</h6></a>
-                                            <span class="text-muted fs-12">By Alice Mumbleton</span>
-                                        </div>
-                                        <div class="dropdown">
-                                            <a aria-label="anchor" href="javascript:void(0);" data-bs-toggle="dropdown" class="btn btn-light btn-sm btn-icon">
-                                                <i class="ri-more-2-fill text-muted"></i>
-                                            </a>
-                                            <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Week</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Day</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Year</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex align-items-end justify-content-between flex-wrap gap-2">
-                                        <button aria-label="button" type="button" class="btn btn-primary-transparent btn-sm py-0 px-2">
-                                            <i class="ri-play-fill me-1"></i> Listen Now
-                                        </button>
-                                        <div class="d-flex align-items-center gap-3 lh-1">
-                                            <span class="d-block d-flex align-items-center gap-2 text-muted fs-12 lh-1"><i class="ri-time-line lh-1 align-middle fs-14"></i>2h 32m</span>
-                                            <span class="d-block d-flex align-items-center gap-2 fs-14 fw-semibold lh-1"><i class="ri-volume-up-line lh-1 align-middle fs-14"></i>67,862</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-6">
-                    <div class="card custom-card">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center">
-                                <img src="{{ asset('admin/assets/images/podcast/11.jpg') }}" alt="img" class="avatar avatar-xxl me-3">
-                                <div class="w-100">
-                                    <div class="d-flex align-items-start justify-content-between mb-4">
-                                        <div>
-                                            <a href="javascript:void(0);"><h6 class="fw-semibold mb-0">Midnight Serenade</h6></a>
-                                            <span class="text-muted fs-12">By Alice Mumbleton</span>
-                                        </div>
-                                        <div class="dropdown">
-                                            <a aria-label="anchor" href="javascript:void(0);" data-bs-toggle="dropdown" class="btn btn-light btn-sm btn-icon">
-                                                <i class="ri-more-2-fill text-muted"></i>
-                                            </a>
-                                            <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Week</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Day</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Year</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex align-items-end justify-content-between flex-wrap gap-2">
-                                        <button aria-label="button" type="button" class="btn btn-primary-transparent btn-sm py-0 px-2">
-                                            <i class="ri-play-fill me-1"></i> Listen Now
-                                        </button>
-                                        <div class="d-flex align-items-center gap-3 lh-1">
-                                            <span class="d-block d-flex align-items-center gap-2 text-muted fs-12 lh-1"><i class="ri-time-line lh-1 align-middle fs-14"></i>2h 32m</span>
-                                            <span class="d-block d-flex align-items-center gap-2 fs-14 fw-semibold lh-1"><i class="ri-volume-up-line lh-1 align-middle fs-14"></i>67,862</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xl-6">
-                    <div class="card custom-card">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center">
-                                <img src="{{ asset('admin/assets/images/podcast/12.jpg') }}" alt="img" class="avatar avatar-xxl me-3">
-                                <div class="w-100">
-                                    <div class="d-flex align-items-start justify-content-between mb-4">
-                                        <div>
-                                            <a href="javascript:void(0);"><h6 class="fw-semibold mb-0">Electric Dreamscape</h6></a>
-                                            <span class="text-muted fs-12">By Alice Mumbleton</span>
-                                        </div>
-                                        <div class="dropdown">
-                                            <a aria-label="anchor" href="javascript:void(0);" data-bs-toggle="dropdown" class="btn btn-light btn-sm btn-icon">
-                                                <i class="ri-more-2-fill text-muted"></i>
-                                            </a>
-                                            <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Week</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Day</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Year</a></li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex align-items-end justify-content-between flex-wrap gap-2">
-                                        <button aria-label="button" type="button" class="btn btn-primary-transparent btn-sm py-0 px-2">
-                                            <i class="ri-play-fill me-1"></i> Listen Now
-                                        </button>
-                                        <div class="d-flex align-items-center gap-3 lh-1">
-                                            <span class="d-block d-flex align-items-center gap-2 text-muted fs-12 lh-1"><i class="ri-time-line lh-1 align-middle fs-14"></i>2h 32m</span>
-                                            <span class="d-block d-flex align-items-center gap-2 fs-14 fw-semibold lh-1"><i class="ri-volume-up-line lh-1 align-middle fs-14"></i>67,862</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="col-xxl-3">
-            <div class="card custom-card border-0 shadow-none">
-                <div class="card-body p-4">
-                    <div class="d-flex align-items-start gap-3 mb-4">
-                        <div class="flex-fill">
-                            <span class="fw-semibold d-block">PLAYING NOW</span>
-                        </div>
-                        <div>
-                            <a aria-label="anchor" href="javascript:void(0);">
-                                <i class="ri-heart-fill fs-4 lh-1 text-danger"></i>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="text-center mb-3">
-                        <span class="mb-3 podcast-playing-now">
-                            <img src="{{ asset('admin/assets/images/podcast/15.jpg') }}" alt="" class="w-100">
-                        </span>
-                        <a href="javascript:void(0);"><h6 class="fw-semibold mb-1">Echoes of Eternity</h6></a>
-                        <span class="text-muted op-8 fs-12">By Alice Mumbleton</span>
-                    </div>
-                    <div class="d-flex gap-3 align-items-center mb-4 pt-1">
-                        <div class="fs-12">12.25</div>
-                        <div class="progress progress-xs progress-custom progress-animate podcast-playing-progress" role="progressbar" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
-                            <div class="progress-bar bg-primary" style="width: 50%">
-                            </div>
-                        </div>
-                        <div class="fs-12">23.45</div>
-                    </div>
-                    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 lh-1">
-                        <a aria-label="anchor" href="javascript:void(0);">
-                            <i class="ri-repeat-2-fill fs-5"></i>
-                        </a>
-                        <a aria-label="anchor" href="javascript:void(0);">
-                            <i class="ri-skip-back-fill fs-5"></i>
-                        </a>
-                        <a aria-label="anchor" href="javascript:void(0);">
-                            <i class="ri-play-fill fs-2"></i>
-                        </a>
-                        <a aria-label="anchor" href="javascript:void(0);">
-                            <i class="ri-skip-forward-fill fs-5"></i>
-                        </a>
-                        <a aria-label="anchor" href="javascript:void(0);">
-                            <i class="ri-shuffle-fill fs-5"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- End::Row-3 -->
-
-    <!-- Start::Row-4 -->
-    <div class="row">
-        <div class="col-xl-12">
-            <div class="card custom-card">
-                <div class="card-header justify-content-between">
-                    <div class="card-title">
-                        Recently Played
-                    </div>
-                    <div class="d-flex flex-wrap gap-2">
-                        <div>
-                            <input class="form-control" type="text" placeholder="Search Here" aria-label=".form-control-sm example">
-                        </div>
-                        <div class="dropdown">
-                            <a href="javascript:void(0);" class="btn btn-primary btn-sm btn-wave waves-effect waves-light" data-bs-toggle="dropdown" aria-expanded="false"> Sort By<i class="ri-arrow-down-s-line align-middle ms-1 d-inline-block"></i>
-                            </a>
-                            <ul class="dropdown-menu" role="menu">
-                                <li><a class="dropdown-item" href="javascript:void(0);">New</a></li>
-                                <li><a class="dropdown-item" href="javascript:void(0);">Popular</a></li>
-                                <li><a class="dropdown-item" href="javascript:void(0);">Relevant</a></li>
-                            </ul>
-                        </div>
-                    </div>
+                    @if ($isAdmin)
+                    <a href="{{ url('order-list') }}" class="btn btn-sm btn-primary-light">View all <i class="ri-arrow-right-line align-middle"></i></a>
+                    @endif
                 </div>
                 <div class="card-body p-0">
+                    @if ($recent_orders->isEmpty())
+                        <div class="bms-empty"><i class="ri-inbox-line"></i>No orders yet.</div>
+                    @else
                     <div class="table-responsive">
-                        <table class="table text-nowrap">
+                        <table class="table bms-table mb-0">
                             <thead>
                                 <tr>
-                                    <th scope="col">Podcast Name</th>
-                                    <th scope="col">duration</th>
-                                    <th scope="col">Category</th>
-                                    <th scope="col">Latest Episode</th>
-                                    <th scope="col">Average Duration</th>
-                                    <th scope="col">Favourites</th>
-                                    <th scope="col">Action</th>
+                                    <th class="ps-4">Order</th>
+                                    <th>Customer</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Payment</th>
+                                    <th>Status</th>
+                                    <th class="pe-4 text-end">Date</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr>
-                                    <td>
-                                        <div class="d-flex gap-2">
-                                            <span class="avatar avatar-md"><img src="{{ asset('admin/assets/images/podcast/11.jpg') }}" class="" alt="..."></span>
-                                            <div>
-                                                <a href="javascript:void(0);" class="fw-semibold mb-0 d-flex align-items-center">Random Ramblings</a>
-                                                <span class="fs-12 d-block text-muted">Alice Mumbleton</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        150s
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-secondary-transparent">Comedy</span>
-                                    </td>
-                                    <td>
-                                        #156: Silly Stories
-                                    </td>
-                                    <td>
-                                        45 mins
-                                    </td>
-                                    <td>
-                                        <a aria-label="anchor" href="javascript:void(0);">
-                                            <i class="ri-heart-fill fs-4 lh-1 text-danger"></i>
-                                        </a>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a aria-label="anchor" href="javascript:void(0);" class="btn btn-sm btn-light btn-icon" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <i class="fe fe-more-vertical"></i>
+                                @foreach ($recent_orders as $order)
+                                    @php
+                                        $sColor = $statusColors[$order->order_status] ?? 'secondary';
+                                        $pColor = $paymentColors[$order->payment_status] ?? 'secondary';
+                                    @endphp
+                                    <tr>
+                                        <td class="ps-4">
+                                            <a href="{{ url('order-details/' . $order->id) }}" class="fw-semibold text-primary">
+                                                #{{ $order->order_number ?? $order->id }}
                                             </a>
-                                            <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Download</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Import</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Export</a></li>
-                                            </ul>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="d-flex gap-2">
-                                            <span class="avatar avatar-md"><img src="{{ asset('admin/assets/images/podcast/12.jpg') }}" class="" alt="..."></span>
-                                            <div>
-                                                <a href="javascript:void(0);" class="fw-semibold mb-0 d-flex align-items-center">Mindless Musings</a>
-                                                <span class="fs-12 d-block text-muted">Bob Jibberish</span>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex align-items-center gap-2">
+                                                <span class="avatar avatar-sm avatar-rounded bg-primary-transparent fw-semibold">
+                                                    {{ strtoupper(mb_substr($order->name ?? 'G', 0, 1)) }}
+                                                </span>
+                                                <div class="lh-sm">
+                                                    <div class="fw-medium">{{ $order->name ?? 'Guest' }}</div>
+                                                    <div class="text-muted fs-12">{{ $order->phone }}</div>
+                                                </div>
                                             </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        1 min
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-success-transparent">Culture</span>
-                                    </td>
-                                    <td>
-                                        #82: Deep Nonsense
-                                    </td>
-                                    <td>
-                                        30 mins
-                                    </td>
-                                    <td>
-                                        <a aria-label="anchor" href="javascript:void(0);">
-                                            <i class="ri-heart-fill fs-4 op-2 lh-1 text-muted"></i>
-                                        </a>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a aria-label="anchor" href="javascript:void(0);" class="btn btn-sm btn-light btn-icon" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <i class="fe fe-more-vertical"></i>
-                                            </a>
-                                            <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Download</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Import</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Export</a></li>
-                                            </ul>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="d-flex gap-2">
-                                            <span class="avatar avatar-md"><img src="{{ asset('admin/assets/images/podcast/13.jpg') }}" class="" alt="..."></span>
-                                            <div>
-                                                <a href="javascript:void(0);" class="fw-semibold mb-0 d-flex align-items-center">Chatterbox Chronicles</a>
-                                                <span class="fs-12 d-block text-muted">Charlie Babbleworth</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        2 min
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-info-transparent">Personal Journal</span>
-                                    </td>
-                                    <td>
-                                        #30: Life's Random Moments
-                                    </td>
-                                    <td>
-                                        60 mins
-                                    </td>
-                                    <td>
-                                        <a aria-label="anchor" href="javascript:void(0);">
-                                            <i class="ri-heart-fill fs-4 lh-1 text-danger"></i>
-                                        </a>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a aria-label="anchor" href="javascript:void(0);" class="btn btn-sm btn-light btn-icon" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <i class="fe fe-more-vertical"></i>
-                                            </a>
-                                            <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Download</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Import</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Export</a></li>
-                                            </ul>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="d-flex gap-2">
-                                            <span class="avatar avatar-md"><img src="{{ asset('admin/assets/images/podcast/14.jpg') }}" class="" alt="..."></span>
-                                            <div>
-                                                <a href="javascript:void(0);" class="fw-semibold mb-0 d-flex align-items-center">Ramble Roundup</a>
-                                                <span class="fs-12 d-block text-muted">Gary Gibberish</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        3 min
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-warning-transparent">News and Politics</span>
-                                    </td>
-                                    <td>
-                                        #300: Current Affairs
-                                    </td>
-                                    <td>
-                                        20 mins
-                                    </td>
-                                    <td>
-                                        <a aria-label="anchor" href="javascript:void(0);">
-                                            <i class="ri-heart-fill fs-4 op-2 lh-1 text-muted"></i>
-                                        </a>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a aria-label="anchor" href="javascript:void(0);" class="btn btn-sm btn-light btn-icon" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <i class="fe fe-more-vertical"></i>
-                                            </a>
-                                            <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Download</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Import</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Export</a></li>
-                                            </ul>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="d-flex gap-2">
-                                            <span class="avatar avatar-md"><img src="{{ asset('admin/assets/images/media/media-60.jpg') }}" class="" alt="..."></span>
-                                            <div>
-                                                <a href="javascript:void(0);" class="fw-semibold mb-0 d-flex align-items-center">Babble Bites</a>
-                                                <span class="fs-12 d-block text-muted">Eddie Gibberoni</span>
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        4 min
-                                    </td>
-                                    <td>
-                                        <span class="badge bg-primary-transparent">Food and Drink</span>
-                                    </td>
-                                    <td>
-                                        #45: Culinary Capers
-                                    </td>
-                                    <td>
-                                        50 mins
-                                    </td>
-                                    <td>
-                                        <a aria-label="anchor" href="javascript:void(0);">
-                                            <i class="ri-heart-fill fs-4 lh-1 text-danger"></i>
-                                        </a>
-                                    </td>
-                                    <td>
-                                        <div class="dropdown">
-                                            <a aria-label="anchor" href="javascript:void(0);" class="btn btn-sm btn-light btn-icon" data-bs-toggle="dropdown" aria-expanded="false">
-                                                <i class="fe fe-more-vertical"></i>
-                                            </a>
-                                            <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Download</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Import</a></li>
-                                                <li><a class="dropdown-item" href="javascript:void(0);">Export</a></li>
-                                            </ul>
-                                        </div>
-                                    </td>
-                                </tr>
+                                        </td>
+                                        <td>{{ $order->order_products_count }}</td>
+                                        <td class="fw-semibold">{{ $tk($order->total) }}</td>
+                                        <td>
+                                            <span class="badge bg-{{ $pColor }}-transparent">
+                                                {{ $payment_statuses[$order->payment_status] ?? ucfirst((string) ($order->payment_status ?: 'N/A')) }}
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-{{ $sColor }}-transparent">
+                                                {{ $order_statuses[$order->order_status] ?? ucfirst((string) ($order->order_status ?: 'N/A')) }}
+                                            </span>
+                                        </td>
+                                        <td class="pe-4 text-end text-muted fs-12">
+                                            {{ optional($order->created_at)->format('d M Y') }}<br>
+                                            <span class="fs-11">{{ optional($order->created_at)->format('h:i A') }}</span>
+                                        </td>
+                                    </tr>
+                                @endforeach
                             </tbody>
                         </table>
                     </div>
+                    @endif
                 </div>
-                <div class="card-footer border-top-0">
-                    <div class="d-flex align-items-center">
-                        <div> Showing 5 Entries <i class="bi bi-arrow-right ms-2 fw-semibold"></i> </div>
-                        <div class="ms-auto">
-                        <nav aria-label="Page navigation" class="pagination-style-4">
-                            <ul class="pagination mb-0">
-                                <li class="page-item disabled"> <a class="page-link" href="javascript:void(0);"> Prev </a> </li>
-                                    <li class="page-item active"><a class="page-link" href="javascript:void(0);">1</a></li>
-                                    <li class="page-item"><a class="page-link" href="javascript:void(0);">2</a></li>
-                                    <li class="page-item"> <a class="page-link text-primary" href="javascript:void(0);"> next </a> </li>
-                                </ul>
-                            </nav>
-                        </div>
+            </div>
+        </div>
+        <div class="col-xxl-4">
+            <div class="card custom-card bms-card h-100 mb-0">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title mb-0">Top Selling Products</div>
+                        <span class="text-muted fs-12">By units sold</span>
                     </div>
+                </div>
+                <div class="card-body">
+                    @forelse ($top_products as $i => $item)
+                        <div class="d-flex align-items-center gap-3 {{ !$loop->last ? 'mb-3 pb-3 border-bottom border-block-end-dashed' : '' }}">
+                            <span class="bms-rank">{{ $i + 1 }}</span>
+                            @if (!empty($item->product_image))
+                                <img src="{{ asset($item->product_image) }}" class="bms-thumb" alt="">
+                            @else
+                                <span class="bms-thumb d-grid place-items-center text-muted"><i class="ri-image-line m-auto"></i></span>
+                            @endif
+                            <div class="flex-fill text-truncate">
+                                <div class="fw-semibold text-truncate">{{ $item->product_name ?? 'Product #' . $item->product_id }}</div>
+                                <div class="text-muted fs-12">{{ rtrim(rtrim(number_format((float) $item->qty, 2), '0'), '.') }} sold</div>
+                            </div>
+                            <div class="fw-semibold text-end">{{ $tk($item->sales) }}</div>
+                        </div>
+                    @empty
+                        <div class="bms-empty"><i class="ri-bar-chart-box-line"></i>No sales data yet.</div>
+                    @endforelse
                 </div>
             </div>
         </div>
     </div>
-    <!-- End::Row-4 -->
-    
+
+    <!-- Low stock + quick actions -->
+    <div class="row g-3 mb-4">
+        <div class="col-xl-6">
+            <div class="card custom-card bms-card h-100 mb-0">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="card-title mb-0">Low Stock Alert</div>
+                        <span class="text-muted fs-12">Products with 5 or fewer units left</span>
+                    </div>
+                    @if ($isAdmin)
+                    <a href="{{ url('all-products') }}" class="btn btn-sm btn-light">Manage stock</a>
+                    @endif
+                </div>
+                <div class="card-body">
+                    @forelse ($low_stock as $row)
+                        <div class="d-flex align-items-center gap-3 {{ !$loop->last ? 'mb-3' : '' }}">
+                            @if (!empty($row->product?->image))
+                                <img src="{{ asset($row->product->image) }}" class="bms-thumb" alt="">
+                            @else
+                                <span class="bms-thumb d-grid text-muted"><i class="ri-image-line m-auto"></i></span>
+                            @endif
+                            <div class="flex-fill text-truncate">
+                                <div class="fw-semibold text-truncate">{{ $row->product->title ?? 'Product #' . $row->product_id }}</div>
+                            </div>
+                            <span class="badge {{ $row->stock <= 0 ? 'bg-danger' : 'bg-warning-transparent' }}">
+                                {{ $row->stock <= 0 ? 'Out of stock' : $row->stock . ' left' }}
+                            </span>
+                        </div>
+                    @empty
+                        <div class="bms-empty"><i class="ri-shield-check-line text-success"></i>All products are well stocked.</div>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="card custom-card bms-card h-100 mb-0">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title mb-0">Quick Actions</div>
+                        <span class="text-muted fs-12">Shortcuts to common tasks</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3 bms-quick">
+                        @if ($isAdmin)
+                        <div class="col-6 col-md-4"><a href="{{ url('admin-sale') }}"><i class="ri-shopping-cart-2-line text-primary"></i>POS Sale</a></div>
+                        <div class="col-6 col-md-4"><a href="{{ url('create-product') }}"><i class="ri-add-box-line text-success"></i>Add Product</a></div>
+                        <div class="col-6 col-md-4"><a href="{{ url('all-products') }}"><i class="ri-archive-2-line text-info"></i>All Products</a></div>
+                        <div class="col-6 col-md-4"><a href="{{ url('product-categories') }}"><i class="ri-folders-line text-primary"></i>Categories</a></div>
+                        <div class="col-6 col-md-4"><a href="{{ url('product-sub-categories') }}"><i class="ri-node-tree text-teal"></i>Sub Categories</a></div>
+                        <div class="col-6 col-md-4"><a href="{{ url('order-list') }}"><i class="ri-file-list-3-line text-secondary"></i>Orders</a></div>
+                        <div class="col-6 col-md-4"><a href="{{ url('all-user') }}"><i class="ri-team-line text-warning"></i>Users</a></div>
+                        @endif
+                        <div class="col-6 col-md-4"><a href="{{ url('create-blog') }}"><i class="ri-quill-pen-line text-danger"></i>Write Blog</a></div>
+                    </div>
+                    @if (!empty($payment_counts))
+                    <div class="mt-4">
+                        <div class="fs-12 text-muted text-uppercase fw-semibold mb-2" style="letter-spacing:.06em">Payments</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach ($payment_statuses as $key => $label)
+                                <span class="badge bg-{{ $paymentColors[$key] ?? 'secondary' }}-transparent fs-12 px-3 py-2">
+                                    {{ $label }}: {{ $payment_counts[$key] ?? 0 }}
+                                </span>
+                            @endforeach
+                        </div>
+                    </div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var el = document.querySelector('#bms-sales-chart');
+    if (!el || typeof ApexCharts === 'undefined') return;
+
+    var chartData = @json($chart);
+    var isDark = document.documentElement.getAttribute('data-theme-mode') === 'dark';
+    var tk = function (v) { return '৳' + Number(v || 0).toLocaleString('en-US', { maximumFractionDigits: 0 }); };
+
+    new ApexCharts(el, {
+        chart: {
+            height: 320,
+            type: 'line',
+            toolbar: { show: false },
+            fontFamily: 'inherit',
+            foreColor: isDark ? '#9aa1b4' : '#8c93a5',
+            zoom: { enabled: false }
+        },
+        series: [
+            { name: 'Revenue', type: 'area', data: chartData.revenue },
+            { name: 'Orders', type: 'column', data: chartData.orders }
+        ],
+        colors: ['#735dff', '#ff8a5c'],
+        stroke: { width: [3, 0], curve: 'smooth' },
+        fill: {
+            type: ['gradient', 'solid'],
+            gradient: { shadeIntensity: 1, opacityFrom: 0.35, opacityTo: 0.02, stops: [0, 95, 100] }
+        },
+        plotOptions: { bar: { columnWidth: '28%', borderRadius: 4 } },
+        dataLabels: { enabled: false },
+        labels: chartData.labels,
+        grid: { borderColor: isDark ? 'rgba(255,255,255,.08)' : '#f0f1f6', strokeDashArray: 4 },
+        legend: { position: 'top', horizontalAlign: 'right' },
+        markers: { size: 0, hover: { size: 5 } },
+        yaxis: [
+            { title: { text: 'Revenue' }, labels: { formatter: function (v) { return tk(v); } } },
+            { opposite: true, title: { text: 'Orders' }, labels: { formatter: function (v) { return Math.round(v); } } }
+        ],
+        tooltip: {
+            shared: true,
+            intersect: false,
+            y: {
+                formatter: function (v, opts) {
+                    return opts.seriesIndex === 0 ? tk(v) : v + ' orders';
+                }
+            }
+        }
+    }).render();
+});
+</script>
+@endpush

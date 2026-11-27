@@ -7,10 +7,12 @@
     "license": "MIT",
     "require": {
         "php": "^8.2",
+        "barryvdh/laravel-dompdf": "^3.1",
         "intervention/image-laravel": "^1.5",
         "laravel/framework": "^11.31",
         "laravel/tinker": "^2.9",
         "mews/captcha": "^3.4",
+        "phpoffice/phpspreadsheet": "^5.12",
         "simplesoftwareio/simple-qrcode": "^4.2"
     },
     "require-dev": {

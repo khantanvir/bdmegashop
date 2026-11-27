@@ -1,12 +1,7 @@
 <aside class="app-sidebar sticky" id="sidebar">
     <!-- Start::main-sidebar-header -->
     <div class="main-sidebar-header">
-        <a href="index.html" class="header-logo">
-            <img src="{{ asset('admin/assets/images/brand-logos/desktop-logo.png') }}" alt="logo" class="desktop-logo">
-            <img src="{{ asset('admin/assets/images/brand-logos/toggle-dark.png') }}" alt="logo" class="toggle-dark">
-            <img src="{{ asset('admin/assets/images/brand-logos/desktop-dark.png') }}" alt="logo" class="desktop-dark">
-            <img src="{{ asset('admin/assets/images/brand-logos/toggle-logo.png') }}" alt="logo" class="toggle-logo">
-        </a>
+        @include('admin.layout.brand')
     </div>
     <!-- End::main-sidebar-header -->
 
@@ -19,8 +14,15 @@
                 <svg xmlns="http://www.w3.org/2000/svg" fill="#7b8191" width="24" height="24" viewBox="0 0 24 24"> <path d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z"></path> </svg>
             </div>
             <ul class="main-menu">
+                <li class="slide__category"><span class="category-name">Main</span></li>
+                <li class="slide {{ (!empty($dashboard_menu) && $dashboard_menu == true)?'active':'' }}">
+                    <a href="{{ url('dashboard') }}" class="side-menu__item {{ (!empty($dashboard_menu) && $dashboard_menu == true)?'active':'' }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><path d="M104,216V152h48v64h64V120a8,8,0,0,0-2.34-5.66l-80-80a8,8,0,0,0-11.32,0l-80,80A8,8,0,0,0,40,120v96Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>
+                        <span class="side-menu__label">Dashboard</span>
+                    </a>
+                </li>
                 @if (Auth::check() && Auth::user()->role=='admin')
-                    <li class="slide__category"><span class="category-name">Home Page</span></li>
+                    <li class="slide__category"><span class="category-name">Store</span></li>
                     <li class="slide has-sub {{ (!empty($product_menu) && $product_menu == true)?'active open':'' }}">
                         <a href="javascript:void(0);" class="side-menu__item {{ (!empty($product_menu) && $product_menu == true)?'active':'' }}">
                             <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><rect x="48" y="48" width="64" height="64" rx="8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><rect x="144" y="48" width="64" height="64" rx="8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><rect x="48" y="144" width="64" height="64" rx="8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><rect x="144" y="144" width="64" height="64" rx="8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>
@@ -43,6 +45,38 @@
                             @endif
                         </ul>
                     </li>
+                @endif
+
+                {{-- Categories: visible to admins, or staff granted "category.main" in Menu Permission Setting --}}
+                @if (Auth::check() && (Auth::user()->role=='admin' || in_array('category.main', $menu_items ?? [])))
+                    @if (Auth::user()->role!='admin')
+                        <li class="slide__category"><span class="category-name">Store</span></li>
+                    @endif
+                    <li class="slide has-sub {{ (!empty($category_parent_menu) && $category_parent_menu == true)?'active open':'' }}">
+                        <a href="javascript:void(0);" class="side-menu__item {{ (!empty($category_parent_menu) && $category_parent_menu == true)?'active':'' }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><path d="M216,208H40a8,8,0,0,1-8-8V64a8,8,0,0,1,8-8H93.33a8,8,0,0,1,4.8,1.6L128,80h88a8,8,0,0,1,8,8V200A8,8,0,0,1,216,208Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="104" y1="144" x2="152" y2="144" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><line x1="128" y1="120" x2="128" y2="168" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>
+                            <span class="side-menu__label">Categories</span>
+                            <i class="ri-arrow-right-s-line side-menu__angle"></i>
+                        </a>
+                        <ul class="slide-menu child1 {{ (!empty($category_parent_menu) && $category_parent_menu == true)?'active':'' }}">
+                            <li class="slide side-menu__label1">
+                                <a href="javascript:void(0)">Categories</a>
+                            </li>
+                            @if (Auth::user()->role=='admin' || in_array('category.all', $menu_items ?? []))
+                            <li class="slide {{ (!empty($category_menu) && $category_menu == true)?'active':'' }}">
+                                <a href="{{ url('product-categories') }}" class="side-menu__item {{ (!empty($category_menu) && $category_menu == true)?'active':'' }}">Categories</a>
+                            </li>
+                            @endif
+                            @if (Auth::user()->role=='admin' || in_array('category.sub', $menu_items ?? []))
+                            <li class="slide {{ (!empty($sub_category_menu) && $sub_category_menu == true)?'active':'' }}">
+                                <a href="{{ url('product-sub-categories') }}" class="side-menu__item {{ (!empty($sub_category_menu) && $sub_category_menu == true)?'active':'' }}">Sub Categories</a>
+                            </li>
+                            @endif
+                        </ul>
+                    </li>
+                @endif
+
+                @if (Auth::check() && Auth::user()->role=='admin')
                     <li class="slide has-sub {{ (!empty($order_menu) && $order_menu == true)?'active open':'' }}">
                         <a href="javascript:void(0);" class="side-menu__item {{ (!empty($order_menu) && $order_menu == true)?'active':'' }}">
                             <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><path d="M184,184H69.8L41.9,30.6A8,8,0,0,0,34.1,24H16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="80" cy="204" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="184" cy="204" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M62.5,144H188.1a15.9,15.9,0,0,0,15.7-13.1L216,64H48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>

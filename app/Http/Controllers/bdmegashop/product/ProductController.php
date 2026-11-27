@@ -11,12 +11,22 @@ use App\Models\BdMegaShop\Category\Product;
 use App\Models\BdMegaShop\Category\SizeXL;
 use App\Models\BdMegaShop\Category\SubCategory;
 use Illuminate\Support\Facades\Session;
+use App\Support\DeliveryCharge;
 
 class ProductController extends Controller
 {
     public function all(Request $request)
     {
         $data['page_title'] = 'BD Mega Shop | All Products';
+        $data['meta_description'] = 'Browse all products at BD Mega Shop. Compare prices, filter by category and brand, and order online with fast delivery across Bangladesh.';
+        // Filtered/sorted/search result pages are thin duplicates of the catalog: keep them out of the index
+        // but let crawlers follow through to the product pages.
+        if (count($request->except('page')) > 0) {
+            $data['meta_robots'] = 'noindex, follow';
+        }
+        $data['canonical_url'] = $request->filled('page') && (int) $request->input('page') > 1 && count($request->except('page')) === 0
+            ? url('products') . '?page=' . (int) $request->input('page')
+            : url('products');
         $data['categories'] = Category::with([
             'subCategories' => function ($q) {
                 $q->where('status', 0)
@@ -205,6 +215,25 @@ class ProductController extends Controller
         $data['page_title'] = 'BD Mega Shop | ' . ($product->title ?? 'Product Details');
         $data['product'] = $product;
 
+        $seoDescription = $product->description ?: $product->long_description;
+        $data['meta_description'] = $seoDescription
+            ?: ($product->title . ' - buy online at the best price in Bangladesh from BD Mega Shop. Fast delivery and cash on delivery.');
+        $data['meta_keywords'] = collect([
+            $product->title,
+            optional($product->category)->title,
+            optional($product->subCategory)->title,
+            optional($product->brand)->title,
+            'price in Bangladesh',
+            'BD Mega Shop',
+        ])->filter()->implode(', ');
+        $seoImage = $product->image ?: optional($product->images->first())->image;
+        if ($seoImage) {
+            $data['meta_image'] = $seoImage;
+        }
+        $data['og_type'] = 'product';
+        $data['og_price'] = number_format((float) ($product->selling_price ?: $product->price ?: 0), 2, '.', '');
+        $data['canonical_url'] = url('details/' . ($product->slug ?: $product->id));
+
         $totalStockIn = $product->productDetails->sum(fn($item) => (int) ($item->total_stock_in ?? 0));
         $totalStockOut = $product->productDetails->sum(fn($item) => (int) ($item->total_stock_out ?? 0));
         $data['current_stock'] = max(0, $totalStockIn - $totalStockOut);
@@ -352,21 +381,33 @@ class ProductController extends Controller
         return response()->json($this->buildCartPayload($cart));
     }
 
+    public function set_delivery_zone(Request $request)
+    {
+        $request->validate([
+            'delivery_zone' => 'required|in:' . implode(',', array_keys(DeliveryCharge::zones())),
+        ]);
+
+        DeliveryCharge::setZone($request->delivery_zone);
+
+        $cart = Session::get('cart', []);
+        return response()->json($this->buildCartPayload($cart, 'Delivery area updated.'));
+    }
+
     private function buildCartPayload(array $cart, string $message = ''): array
     {
         $items = array_values($cart);
         $subtotal = 0;
         $totalQty = 0;
-        $shippingByProduct = [];
 
         foreach ($items as &$item) {
             $item['line_total'] = round(((float) $item['price']) * ((int) $item['quantity']), 2);
             $subtotal += $item['line_total'];
             $totalQty += (int) $item['quantity'];
-            $shippingByProduct[$item['product_id']] = (float) ($item['shipping_charge'] ?? 0);
         }
+        unset($item);
 
-        $shipping = array_sum($shippingByProduct);
+        $deliveryZone = DeliveryCharge::currentZone();
+        $shipping = DeliveryCharge::charge($deliveryZone, count($items) > 0);
         $total = $subtotal + $shipping;
 
         return [
@@ -377,6 +418,7 @@ class ProductController extends Controller
             'total_qty' => $totalQty,
             'subtotal' => round($subtotal, 2),
             'shipping' => round($shipping, 2),
+            'delivery_zone' => $deliveryZone,
             'total' => round($total, 2),
         ];
     }

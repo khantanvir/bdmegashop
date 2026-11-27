@@ -316,8 +316,14 @@
                                 Shipping To: {{ $placed_order->orderAddress->shipping_address }}, {{ $placed_order->orderAddress->shipping_city }}
                             </p>
                         @endif
+                        <p class="mb-0 text-muted" style="font-size: 13px;">
+                            A confirmation email with your invoice has been sent to <strong>{{ $placed_order->email }}</strong>.
+                        </p>
                     </div>
                     <div class="d-flex gap-2">
+                        <a href="{{ route('order.invoice', $placed_order->order_number) }}" class="btn btn-success mr-2" style="color: #fff;">
+                            <i class="fas fa-file-pdf mr-1"></i> Download Invoice (PDF)
+                        </a>
                         <a href="{{ url('/') }}" class="btn bg-primary" style="color: #fff;">Continue Shopping</a>
                         @if(Auth::guard('customer')->check())
                             <a href="{{ url('customer-dashboard') }}" class="btn btn-outline-dark ml-2">My Account</a>
@@ -475,6 +481,31 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+
+                        <!-- Delivery Area Card -->
+                        <div class="checkout-card">
+                            <div class="checkout-card-title">
+                                <span>Delivery Area</span>
+                            </div>
+
+                            @php
+                                $selectedZone = old('delivery_zone', $delivery_zone);
+                            @endphp
+
+                            <div class="payment-methods-grid">
+                                @foreach($delivery_zones as $zoneKey => $zone)
+                                    <label class="payment-option-card checkout-zone-card {{ $selectedZone === $zoneKey ? 'active' : '' }}" id="zoneCard_{{ $zoneKey }}">
+                                        <input type="radio" name="delivery_zone" value="{{ $zoneKey }}"
+                                            {{ $selectedZone === $zoneKey ? 'checked' : '' }}
+                                            onchange="selectDeliveryZone('{{ $zoneKey }}')" required>
+                                        <span>{{ $zone['label'] }} &mdash; BDT {{ $zone['charge'] }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                            @error('delivery_zone')
+                                <div class="text-danger" style="font-size: 13px;">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <!-- Payment Method & Order Note Card -->
@@ -682,6 +713,29 @@
         var bankWrap = document.getElementById('bankFieldsWrap');
         if (bkashWrap) bkashWrap.style.display = (method === 'bkash') ? 'flex' : 'none';
         if (bankWrap) bankWrap.style.display = (method === 'bank_transfer') ? 'flex' : 'none';
+    }
+
+    function selectDeliveryZone(zone) {
+        document.querySelectorAll('.checkout-zone-card').forEach(function (card) {
+            card.classList.toggle('active', card.id === 'zoneCard_' + zone);
+        });
+        // Saves the zone in session and refreshes bag + checkout totals
+        setDeliveryZone(zone);
+    }
+
+    function onDeliveryZoneChanged(data) {
+        var shipEl = document.getElementById('checkoutShipping');
+        var totalEl = document.getElementById('checkoutTotal');
+        if (shipEl) shipEl.textContent = formatBDT(data.shipping).replace(/(\d)(?=(\d{3})+\.)/g, '$1,');
+        if (totalEl) totalEl.textContent = formatBDT(data.total).replace(/(\d)(?=(\d{3})+\.)/g, '$1,');
+
+        var radio = document.querySelector('input[name="delivery_zone"][value="' + data.delivery_zone + '"]');
+        if (radio && !radio.checked) {
+            radio.checked = true;
+            document.querySelectorAll('.checkout-zone-card').forEach(function (card) {
+                card.classList.toggle('active', card.id === 'zoneCard_' + data.delivery_zone);
+            });
+        }
     }
 
     function checkoutUpdateQty(key, qty) {

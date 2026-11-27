@@ -302,6 +302,7 @@
                         data-delivery-charge="{{ (float) $order->delivery_charge }}"
                         data-pay-by="{{ $order->delivery_charge_pay_by }}"
                         data-reference="{{ $order->delivery_charge_reference_number }}"
+                        data-payable="{{ $order->isDeliveryChargePayable() ? 'Yes' : 'No' }}"
                         onclick="openDeliveryChargeModal(this)">
                     <i class="ri-truck-line me-1"></i> Delivery Charge
                 </button>
@@ -327,6 +328,10 @@
                 <button type="button" class="btn btn-outline-light btn-sm fw-bold" onclick="window.print()">
                     <i class="ri-printer-line me-1"></i> Print Invoice
                 </button>
+
+                <a href="{{ url('order-invoice-pdf/' . $order->id) }}" class="btn btn-danger btn-sm fw-bold">
+                    <i class="ri-file-pdf-2-line me-1"></i> Download PDF
+                </a>
             </div>
         </div>
     </div>
@@ -416,6 +421,7 @@
                             data-delivery-charge="{{ (float) $order->delivery_charge }}"
                             data-pay-by="{{ $order->delivery_charge_pay_by }}"
                             data-reference="{{ $order->delivery_charge_reference_number }}"
+                            data-payable="{{ $order->isDeliveryChargePayable() ? 'Yes' : 'No' }}"
                             onclick="openDeliveryChargeModal(this)">
                         <i class="ri-pencil-line"></i> Edit
                     </button>
@@ -424,6 +430,10 @@
                     <li>
                         <span class="k">Delivery Charge</span>
                         <span class="v text-success">BDT <span data-delivery-text="{{ $order->id }}">{{ number_format((float) $order->delivery_charge, 2) }}</span></span>
+                    </li>
+                    <li>
+                        <span class="k">Payable By</span>
+                        <span class="v" data-delivery-payable-tag="{{ $order->id }}">{{ $order->isDeliveryChargePayable() ? 'Customer pays' : 'Shop pays' }}</span>
                     </li>
                     <li>
                         <span class="k">Paid By</span>
@@ -597,9 +607,11 @@
                                data-delivery-charge="{{ (float) $order->delivery_charge }}"
                                data-pay-by="{{ $order->delivery_charge_pay_by }}"
                                data-reference="{{ $order->delivery_charge_reference_number }}"
+                               data-payable="{{ $order->isDeliveryChargePayable() ? 'Yes' : 'No' }}"
                                onclick="openDeliveryChargeModal(this)">
                                 <i class="ri-pencil-line"></i>
                             </a>
+                            <small class="text-muted">(<span data-delivery-payable-tag="{{ $order->id }}">{{ $order->isDeliveryChargePayable() ? 'Customer pays' : 'Shop pays' }}</span>)</small>
                         </span>
                         <strong>+ BDT <span data-delivery-text="{{ $order->id }}">{{ number_format((float) $order->delivery_charge, 2) }}</span></strong>
                     </div>

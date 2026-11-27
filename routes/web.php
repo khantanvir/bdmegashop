@@ -7,6 +7,10 @@ use App\Http\Controllers\bdmegashop\home\HomeController;
 use App\Http\Controllers\bdmegashop\product\ProductController;
 use App\Http\Controllers\bdmegashop\customer\CustomerAuthController;
 use App\Http\Controllers\bdmegashop\order\OrderController;
+use App\Http\Controllers\bdmegashop\seo\SitemapController;
+
+Route::get('sitemap.xml', [SitemapController::class, 'sitemap'])->name('sitemap');
+Route::get('robots.txt', [SitemapController::class, 'robots'])->name('robots');
 
 Route::controller(HomeController::class)->group(function () {
     Route::get('/', 'index')->name('home');
@@ -20,6 +24,7 @@ Route::controller(HomeController::class)->group(function () {
 Route::controller(OrderController::class)->group(function () {
     Route::get('checkout','checkout')->name('checkout');
     Route::post('place-order','place_order')->name('order.place');
+    Route::get('order/invoice/{order_number}','download_invoice')->name('order.invoice');
 });
 Route::controller(ProductController::class)->group(function () {
     Route::get('/products', 'all')->name('products.all');
@@ -30,6 +35,7 @@ Route::controller(ProductController::class)->group(function () {
     Route::post('/cart/remove', 'remove_from_cart')->name('cart.remove');
     Route::post('/cart/clear', 'clear_cart')->name('cart.clear');
     Route::get('/cart/data', 'get_cart_data')->name('cart.data');
+    Route::post('/cart/delivery-zone', 'set_delivery_zone')->name('cart.delivery_zone');
     Route::post('/wishlist/toggle', 'toggle_wishlist')->name('wishlist.toggle');
 });
 Route::controller(CustomerAuthController::class)->group(function () {

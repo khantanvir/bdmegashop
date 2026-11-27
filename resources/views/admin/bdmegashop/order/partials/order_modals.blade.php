@@ -149,7 +149,14 @@
                                 @endforeach
                             </select>
                         </div>
-                        <div class="col-12">
+                        <div class="col-md-6">
+                            <label class="form-label">Delivery Charge Payable By</label>
+                            <select name="is_delivery_charge_payable" id="dcmPayable" class="form-select">
+                                <option value="Yes">Customer (added to total)</option>
+                                <option value="No">Shop (free delivery for customer)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
                             <label class="form-label">Reference / Transaction No.</label>
                             <input type="text" name="delivery_charge_reference_number" id="dcmReference" class="form-control" placeholder="e.g. bKash TrxID">
                         </div>
@@ -448,8 +455,9 @@
             var subtotal = num(form.dataset.subtotal);
             var discount = num(form.dataset.discount);
             var charge = num(document.getElementById('dcmDeliveryCharge').value);
-            document.getElementById('dcmChargePreview').textContent = fmt(charge);
-            document.getElementById('dcmTotalPreview').textContent = fmt(Math.max(0, subtotal - discount + charge));
+            var payable = document.getElementById('dcmPayable').value !== 'No';
+            document.getElementById('dcmChargePreview').textContent = fmt(payable ? charge : 0) + (payable ? '' : ' (shop pays ' + fmt(charge) + ')');
+            document.getElementById('dcmTotalPreview').textContent = fmt(Math.max(0, subtotal - discount + (payable ? charge : 0)));
         }
 
         window.setDeliveryPreset = function (amount) {
@@ -469,11 +477,13 @@
             document.getElementById('dcmDeliveryCharge').value = num(d.deliveryCharge);
             document.getElementById('dcmPayBy').value = d.payBy || '';
             document.getElementById('dcmReference').value = d.reference || '';
+            document.getElementById('dcmPayable').value = d.payable === 'No' ? 'No' : 'Yes';
             refreshDeliveryPreview();
             getModal('deliveryChargeModal').show();
         };
 
         document.getElementById('dcmDeliveryCharge').addEventListener('input', refreshDeliveryPreview);
+        document.getElementById('dcmPayable').addEventListener('change', refreshDeliveryPreview);
 
         document.getElementById('deliveryChargeForm').addEventListener('submit', function (e) {
             e.preventDefault();
@@ -499,6 +509,13 @@
                         b.dataset.deliveryCharge = document.getElementById('dcmDeliveryCharge').value;
                         b.dataset.payBy = document.getElementById('dcmPayBy').value;
                         b.dataset.reference = document.getElementById('dcmReference').value;
+                        b.dataset.payable = result.is_delivery_charge_payable || 'Yes';
+                    });
+                    document.querySelectorAll('[data-delivery-payable-tag="' + orderId + '"]').forEach(function (el) {
+                        var byCustomer = (result.is_delivery_charge_payable || 'Yes') !== 'No';
+                        el.textContent = byCustomer ? 'Customer pays' : 'Shop pays';
+                        el.classList.toggle('customer', byCustomer);
+                        el.classList.toggle('shop', !byCustomer);
                     });
                     getModal('deliveryChargeModal').hide();
                     notify(result.val, true);

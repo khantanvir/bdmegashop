@@ -44,6 +44,17 @@
     .ord-status-btn { border: 0; background: transparent; padding: 0; cursor: pointer; }
     .ord-status-btn:hover .ord-badge { filter: brightness(0.95); box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.25); }
     .ord-action-btn { width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
+
+    .ord-sum-card { background: #fff; border: 1px solid #eef2f6; border-radius: 14px; padding: 14px 16px; height: 100%; }
+    .ord-sum-card .lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px; display: flex; align-items: center; gap: 6px; }
+    .ord-sum-card .lbl i { font-size: 15px; }
+    .ord-sum-card .val { font-size: 20px; font-weight: 800; color: #0f172a; margin-top: 6px; white-space: nowrap; }
+    .ord-sum-card .sub { font-size: 11.5px; color: #64748b; margin-top: 4px; line-height: 1.5; }
+    .ord-sum-card .sub b { color: #0f172a; }
+    .ord-filter-note { font-size: 12.5px; color: #475569; background: #eef2ff; border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; }
+    .ord-payable-tag { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 6px; display: inline-block; margin-top: 3px; }
+    .ord-payable-tag.customer { background: #ecfdf5; color: #047857; }
+    .ord-payable-tag.shop { background: #fff7ed; color: #c2410c; }
 </style>
 
 <div class="">
@@ -98,12 +109,105 @@
             @endforeach
         </div>
 
+        {{-- Money summary (all orders matching the current filters) --}}
+        @php
+            $money = fn ($v) => 'BDT ' . number_format((float) $v, 2);
+            $commissionLabel = $assigned_user
+                ? 'Commission — ' . $assigned_user->name
+                : (request('assigned_to') === 'unassigned' ? 'Commission — Unassigned' : 'Assigned Commission');
+        @endphp
+        @if($has_filters)
+            <div class="ord-filter-note">
+                <i class="ri-filter-3-line me-1"></i>
+                Totals below are for the <b>{{ $summary['orders'] }}</b> order(s) matching the current filters.
+                <a href="{{ url('order-list') }}" class="ms-1">Clear filters</a>
+            </div>
+        @endif
+        <div class="row g-3 mb-3">
+            <div class="col-xl col-md-4 col-6">
+                <div class="ord-sum-card">
+                    <div class="lbl"><i class="ri-money-dollar-circle-line" style="color:#4361ee"></i> Total Amount</div>
+                    <div class="val">{{ $money($summary['total']) }}</div>
+                    <div class="sub">{{ $summary['orders'] }} orders &middot; Products <b>{{ $money($summary['subtotal']) }}</b>
+                        @if($summary['discount'] > 0)<br>Discount <b>- {{ $money($summary['discount']) }}</b>@endif
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl col-md-4 col-6">
+                <div class="ord-sum-card">
+                    <div class="lbl"><i class="ri-truck-line" style="color:#0e7490"></i> Delivery Charge</div>
+                    <div class="val">{{ $money($summary['delivery_charge']) }}</div>
+                    <div class="sub">Customer pays <b>{{ $money($summary['delivery_customer']) }}</b><br>Shop covers <b>{{ $money($summary['delivery_shop']) }}</b></div>
+                </div>
+            </div>
+            <div class="col-xl col-md-4 col-6">
+                <div class="ord-sum-card">
+                    <div class="lbl"><i class="ri-line-chart-line" style="color:#16a34a"></i> Order Benefit</div>
+                    <div class="val" style="color:#15803d">{{ $money($summary['benefit']) }}</div>
+                    <div class="sub">(Selling price − purchase price) × qty</div>
+                </div>
+            </div>
+            <div class="col-xl col-md-6 col-6">
+                <div class="ord-sum-card">
+                    <div class="lbl"><i class="ri-percent-line" style="color:#b45309"></i> <span class="text-truncate" title="{{ $commissionLabel }}">{{ $commissionLabel }}</span></div>
+                    <div class="val" style="color:#b45309">{{ $money($summary['commission']) }}</div>
+                    <div class="sub">
+                        {{ $summary['assigned_orders'] }} assigned &middot; avg <b>{{ rtrim(rtrim(number_format($summary['avg_commission_pct'], 2), '0'), '.') ?: 0 }}%</b><br>
+                        Paid <b>{{ $money($summary['commission_paid']) }}</b> &middot; Unpaid <b class="text-danger">{{ $money($summary['commission_unpaid']) }}</b>
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl col-md-6 col-12">
+                <div class="ord-sum-card" style="border-color:#bbf7d0; background:#f0fdf4;">
+                    <div class="lbl"><i class="ri-wallet-3-line" style="color:#047857"></i> Net Benefit</div>
+                    <div class="val" style="color:#047857">{{ $money($summary['net_benefit']) }}</div>
+                    <div class="sub">Benefit − discount − commission − shop-paid delivery</div>
+                </div>
+            </div>
+        </div>
+
         {{-- Filters --}}
-        <form method="GET" action="{{ url('order-list') }}" class="ord-filter-card">
+        <form method="GET" action="{{ url('order-list') }}" class="ord-filter-card" id="orderFilterForm">
             <div class="row g-2 align-items-end">
                 <div class="col-lg-3 col-md-6">
                     <label class="form-label small fw-bold mb-1">Search</label>
-                    <input type="text" name="search" value="{{ request('search') }}" class="form-control" placeholder="Order #, name, phone, email">
+                    <input type="text" name="search" value="{{ request('search') }}" class="form-control" placeholder="Order #, name, phone, email, tracking">
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label small fw-bold mb-1">Assigned Person</label>
+                    <select name="assigned_to" class="form-select">
+                        <option value="">Everyone</option>
+                        <option value="unassigned" {{ request('assigned_to') === 'unassigned' ? 'selected' : '' }}>Unassigned</option>
+                        @foreach($users as $u)
+                            <option value="{{ $u->id }}" {{ (string) request('assigned_to') === (string) $u->id ? 'selected' : '' }}>{{ $u->name }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <label class="form-label small fw-bold mb-1">Commission Paid</label>
+                    <select name="commission_paid" class="form-select">
+                        <option value="">All</option>
+                        <option value="Yes" {{ request('commission_paid') === 'Yes' ? 'selected' : '' }}>Paid</option>
+                        <option value="No" {{ request('commission_paid') === 'No' ? 'selected' : '' }}>Unpaid</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <label class="form-label small fw-bold mb-1">Delivery Payable By</label>
+                    <select name="delivery_payable" class="form-select">
+                        <option value="">All</option>
+                        <option value="Yes" {{ request('delivery_payable') === 'Yes' ? 'selected' : '' }}>Customer</option>
+                        <option value="No" {{ request('delivery_payable') === 'No' ? 'selected' : '' }}>Shop (free delivery)</option>
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <label class="form-label small fw-bold mb-1">Delivery Paid Via</label>
+                    <select name="delivery_paid_by" class="form-select">
+                        <option value="">All</option>
+                        <option value="not_paid" {{ request('delivery_paid_by') === 'not_paid' ? 'selected' : '' }}>Not Paid Yet</option>
+                        @foreach($delivery_pay_by as $key => $label)
+                            <option value="{{ $key }}" {{ request('delivery_paid_by') === $key ? 'selected' : '' }}>{{ $label }}</option>
+                        @endforeach
+                    </select>
                 </div>
                 <div class="col-lg-2 col-md-6">
                     <label class="form-label small fw-bold mb-1">Order Status</label>
@@ -124,6 +228,24 @@
                     </select>
                 </div>
                 <div class="col-lg-2 col-md-6">
+                    <label class="form-label small fw-bold mb-1">Payment Method</label>
+                    <select name="payment_method" class="form-select">
+                        <option value="">All</option>
+                        @foreach($payment_methods as $key => $label)
+                            <option value="{{ $key }}" {{ request('payment_method') === $key ? 'selected' : '' }}>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <label class="form-label small fw-bold mb-1">Courier</label>
+                    <select name="shipping_method" class="form-select">
+                        <option value="">All</option>
+                        @foreach($shipping_methods as $key => $label)
+                            <option value="{{ $key }}" {{ request('shipping_method') === $key ? 'selected' : '' }}>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div class="col-lg-2 col-md-6">
                     <label class="form-label small fw-bold mb-1">From</label>
                     <input type="date" name="date_from" value="{{ request('date_from') }}" class="form-control">
                 </div>
@@ -131,9 +253,13 @@
                     <label class="form-label small fw-bold mb-1">To</label>
                     <input type="date" name="date_to" value="{{ request('date_to') }}" class="form-control">
                 </div>
-                <div class="col-lg-1 col-md-6 d-flex gap-1">
-                    <button type="submit" class="btn btn-primary w-100" title="Filter"><i class="ri-filter-3-line"></i></button>
-                    <a href="{{ url('order-list') }}" class="btn btn-light w-100" title="Reset"><i class="ri-refresh-line"></i></a>
+                <div class="col-lg-4 col-md-12 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary flex-fill" title="Apply filters"><i class="ri-filter-3-line me-1"></i> Filter</button>
+                    <a href="{{ url('order-list') }}" class="btn btn-light" title="Reset"><i class="ri-refresh-line"></i></a>
+                    <a href="{{ url('order-list/export') . (request()->getQueryString() ? '?' . request()->getQueryString() : '') }}"
+                       class="btn btn-success flex-fill" title="Export filtered orders to Excel">
+                        <i class="ri-file-excel-2-line me-1"></i> Export .xlsx
+                    </a>
                 </div>
             </div>
         </form>
@@ -152,6 +278,7 @@
                             <th class="text-end">Subtotal</th>
                             <th class="text-end">Delivery Charge</th>
                             <th class="text-end">Total</th>
+                            <th class="text-end">Benefit</th>
                             <th>Order Status</th>
                             <th>Processing Commission</th>
                             <th class="text-center">Action</th>
@@ -166,6 +293,7 @@
                                 $procPct = (float)($order->processing_percentage !== null && $order->processing_percentage !== '' ? $order->processing_percentage : 25);
                                 $procAmt = (float)($order->processing_amount ?? 0);
                                 $isPaidProc = ($order->is_paid_processing_amount ?? 'No') === 'Yes';
+                                $fin = $order->financials();
                             @endphp
                             <tr>
                                 <td>{{ $orders->firstItem() + $loop->index }}</td>
@@ -199,12 +327,22 @@
                                             data-delivery-charge="{{ (float) $order->delivery_charge }}"
                                             data-pay-by="{{ $order->delivery_charge_pay_by }}"
                                             data-reference="{{ $order->delivery_charge_reference_number }}"
+                                            data-payable="{{ $fin['delivery_payable'] ? 'Yes' : 'No' }}"
                                             onclick="openDeliveryChargeModal(this)">
                                         BDT <span data-delivery-text="{{ $order->id }}">{{ number_format((float) $order->delivery_charge, 2) }}</span>
                                         <i class="ri-pencil-line ms-1"></i>
                                     </button>
+                                    <div>
+                                        <span class="ord-payable-tag {{ $fin['delivery_payable'] ? 'customer' : 'shop' }}" data-delivery-payable-tag="{{ $order->id }}">
+                                            {{ $fin['delivery_payable'] ? 'Customer pays' : 'Shop pays' }}
+                                        </span>
+                                    </div>
                                 </td>
                                 <td class="text-end ord-money" style="color: #4361ee;">BDT <span data-total-text="{{ $order->id }}">{{ number_format((float) $order->total, 2) }}</span></td>
+                                <td class="text-end ord-money" style="color: #15803d;">
+                                    BDT {{ number_format($fin['benefit'], 2) }}
+                                    <br><small class="text-muted fw-normal" title="Net benefit (after discount, commission and shop-paid delivery)">Net {{ number_format($fin['net_benefit'], 2) }}</small>
+                                </td>
                                 <td>
                                     <button type="button" class="ord-status-btn" title="Change order status"
                                             data-status-trigger="{{ $order->id }}"
@@ -247,11 +385,14 @@
                                     <a href="{{ url('order-details/' . $order->id) }}" class="btn btn-sm btn-outline-primary ord-action-btn" title="View Details">
                                         <i class="ri-eye-line"></i>
                                     </a>
+                                    <a href="{{ url('order-invoice-pdf/' . $order->id) }}" class="btn btn-sm btn-outline-danger ord-action-btn" title="Download PDF (customer + office copy)">
+                                        <i class="ri-file-pdf-2-line"></i>
+                                    </a>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="12" class="text-center text-muted py-5">
+                                <td colspan="13" class="text-center text-muted py-5">
                                     <i class="ri-inbox-line" style="font-size: 32px;"></i>
                                     <div class="mt-2">No orders found.</div>
                                 </td>

@@ -19,19 +19,23 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Str;
+use App\Support\DeliveryCharge;
+use App\Mail\OrderPlacedMail;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class OrderController extends Controller
 {
     public function checkout()
     {
-        $data['page_title'] = 'Bd Mega Shop | Checkout';
+        $data['page_title'] = 'BD Mega Shop | Checkout';
+        $data['meta_robots'] = 'noindex, nofollow';
         $cart = Session::get('cart', []);
 
         $subtotal = 0;
-        $shippingTotal = 0;
         $totalQty = 0;
         $cartItems = [];
-        $shippingSeenProducts = [];
 
         foreach ($cart as $itemKey => $item) {
             $qty = (int) ($item['quantity'] ?? 1);
@@ -42,10 +46,6 @@ class OrderController extends Controller
             $totalQty += $qty;
 
             $prodId = $item['product_id'] ?? null;
-            if ($prodId && !in_array($prodId, $shippingSeenProducts)) {
-                $shippingTotal += (float) ($item['shipping_charge'] ?? 0);
-                $shippingSeenProducts[] = $prodId;
-            }
 
             $cartItems[] = [
                 'key' => $itemKey,
@@ -64,6 +64,11 @@ class OrderController extends Controller
         $data['cart_items'] = $cartItems;
         $data['total_qty'] = $totalQty;
         $data['subtotal'] = $subtotal;
+        $deliveryZone = DeliveryCharge::currentZone();
+        $shippingTotal = DeliveryCharge::charge($deliveryZone, !empty($cartItems));
+
+        $data['delivery_zones'] = DeliveryCharge::zones();
+        $data['delivery_zone'] = $deliveryZone;
         $data['shipping'] = $shippingTotal;
         $data['total'] = $subtotal + $shippingTotal;
         $data['customer'] = Auth::guard('customer')->user();
@@ -93,6 +98,7 @@ class OrderController extends Controller
             'state' => 'nullable|string|max:100',
             'zipcode' => 'nullable|string|max:30',
             'payment_method' => 'required|string|in:cod,bkash,bank_transfer',
+            'delivery_zone' => 'required|in:' . implode(',', array_keys(DeliveryCharge::zones())),
         ];
 
         if (!$request->has('same_as')) {
@@ -151,20 +157,17 @@ class OrderController extends Controller
 
             // Calculate totals from session cart
             $subtotal = 0;
-            $shippingTotal = 0;
-            $shippingSeenProducts = [];
 
             foreach ($cart as $item) {
                 $qty = (int) ($item['quantity'] ?? 1);
                 $price = (float) ($item['price'] ?? 0);
                 $subtotal += ($price * $qty);
-
-                $prodId = $item['product_id'] ?? null;
-                if ($prodId && !in_array($prodId, $shippingSeenProducts)) {
-                    $shippingTotal += (float) ($item['shipping_charge'] ?? 0);
-                    $shippingSeenProducts[] = $prodId;
-                }
             }
+
+            // Delivery charge: Inside Dhaka 60 BDT, Outside Dhaka 120 BDT (per order)
+            $deliveryZone = $request->input('delivery_zone');
+            DeliveryCharge::setZone($deliveryZone);
+            $shippingTotal = DeliveryCharge::charge($deliveryZone);
 
             $grandTotal = $subtotal + $shippingTotal;
             $orderNumber = 'BMS-' . date('Ymd') . '-' . strtoupper(Str::random(5));
@@ -276,6 +279,19 @@ class OrderController extends Controller
             // Clear session cart
             Session::forget('cart');
 
+            // Remember orders placed in this session so the customer can download the invoice
+            Session::push('placed_order_ids', $order->id);
+
+            // Send order confirmation email (with PDF invoice) to the customer, CC admin.
+            // Mail failure must not break a successfully placed order.
+            try {
+                Mail::to($order->email, $order->name)
+                    ->cc(config('mail.order_cc', []))
+                    ->send(new OrderPlacedMail($order));
+            } catch (\Throwable $mailException) {
+                Log::error('Order confirmation email failed for ' . $orderNumber . ': ' . $mailException->getMessage());
+            }
+
             $successMessage = 'Your order (' . $orderNumber . ') has been placed successfully!';
             if ($request->has('create_account') && $customer) {
                 $successMessage .= ' Your customer account has also been created and signed in.';
@@ -290,5 +306,23 @@ class OrderController extends Controller
             Session::flash('error', 'Failed to place order: ' . $e->getMessage());
             return Redirect::back()->withInput();
         }
+    }
+
+    public function download_invoice($orderNumber)
+    {
+        $order = Order::with(['orderProducts', 'orderAddress'])
+            ->where('order_number', $orderNumber)
+            ->firstOrFail();
+
+        $customer = Auth::guard('customer')->user();
+        $ownsBySession = in_array($order->id, (array) Session::get('placed_order_ids', []));
+        $ownsByAccount = $customer && $order->customer_id && (int) $order->customer_id === (int) $customer->id;
+
+        if (!$ownsBySession && !$ownsByAccount) {
+            abort(403, 'You are not allowed to download this invoice.');
+        }
+
+        return Pdf::loadView('bdmegashop.order.invoice-pdf', ['order' => $order])
+            ->download('Invoice-' . $order->order_number . '.pdf');
     }
 }

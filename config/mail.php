@@ -113,4 +113,16 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Order Confirmation CC
+    |--------------------------------------------------------------------------
+    |
+    | Comma-separated list of addresses copied on every order confirmation
+    | email sent to customers.
+    |
+    */
+
+    'order_cc' => array_filter(array_map('trim', explode(',', env('ORDER_MAIL_CC', 'aiub.tanvir@gmail.com')))),
+
 ];

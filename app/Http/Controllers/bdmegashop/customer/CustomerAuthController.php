@@ -21,6 +21,7 @@ class CustomerAuthController extends Controller
         }
 
         $data['page_title'] = 'Customer Login & Register | BD Mega Shop';
+        $data['meta_robots'] = 'noindex, nofollow';
         return view('bdmegashop/customer/login', $data);
     }
 
@@ -107,6 +108,7 @@ class CustomerAuthController extends Controller
     {
         $customer = Auth::guard('customer')->user();
         $data['page_title'] = 'My Account | BD Mega Shop';
+        $data['meta_robots'] = 'noindex, nofollow';
         $data['customer'] = $customer;
         $data['orders'] = Order::with(['orderProducts.product', 'orderAddress'])
             ->where('customer_id', $customer->id)
