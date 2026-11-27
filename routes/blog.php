@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\web\blog\BlogController;
 use App\Http\Controllers\web\event\EventController;
 use Illuminate\Support\Facades\Artisan;
+use Symfony\Component\Process\Process;
 
 
 
@@ -24,7 +25,11 @@ Route::get('/clear-cache', function () {
     return 'All Cached Cleared!';
 });
 Route::get('/composer-update', function () {
-    Artisan::call('composer update');
-    return 'Composer Updated Done!';
+    $process = new Process(['composer', 'update', '--no-interaction'], base_path());
+    $process->setTimeout(600);
+    $process->setEnv(['COMPOSER_HOME' => storage_path('composer')]);
+    $process->run();
+
+    return nl2br($process->getOutput() . $process->getErrorOutput());
 });
 
