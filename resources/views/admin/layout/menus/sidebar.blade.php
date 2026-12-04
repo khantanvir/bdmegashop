@@ -1,3 +1,8 @@
+@php
+    // Resolved once, null-safe: avoids "Attempt to read property on null" when the session has expired.
+    $sbRole = optional(Auth::user())->role;
+    $sbMenus = (isset($menu_items) && is_array($menu_items)) ? $menu_items : [];
+@endphp
 <aside class="app-sidebar sticky" id="sidebar">
     <!-- Start::main-sidebar-header -->
     <div class="main-sidebar-header">
@@ -21,7 +26,7 @@
                         <span class="side-menu__label">Dashboard</span>
                     </a>
                 </li>
-                @if (Auth::check() && Auth::user()->role=='admin')
+                @if ($sbRole === 'admin')
                     <li class="slide__category"><span class="category-name">Store</span></li>
                     <li class="slide has-sub {{ (!empty($product_menu) && $product_menu == true)?'active open':'' }}">
                         <a href="javascript:void(0);" class="side-menu__item {{ (!empty($product_menu) && $product_menu == true)?'active':'' }}">
@@ -33,12 +38,12 @@
                             <li class="slide side-menu__label1">
                                 <a href="javascript:void(0)">Product Page</a>
                             </li>
-                            @if (Auth::check() && Auth::user()->role=='admin')
+                            @if ($sbRole === 'admin')
                             <li class="slide {{ (!empty($all_product_menu) && $all_product_menu == true)?'active':'' }}">
                                 <a href="{{ url('all-products') }}" class="side-menu__item {{ (!empty($all_product_menu) && $all_product_menu == true)?'active':'' }}">All Products</a>
                             </li>
                             @endif
-                            @if (Auth::check() && Auth::user()->role=='admin')
+                            @if ($sbRole === 'admin')
                             <li class="slide {{ (!empty($create_product_menu) && $create_product_menu == true)?'active':'' }}">
                                 <a href="{{ url('create-product') }}" class="side-menu__item {{ (!empty($create_product_menu) && $create_product_menu == true)?'active':'' }}">Create Product</a>
                             </li>
@@ -48,8 +53,8 @@
                 @endif
 
                 {{-- Categories: visible to admins, or staff granted "category.main" in Menu Permission Setting --}}
-                @if (Auth::check() && (Auth::user()->role=='admin' || in_array('category.main', $menu_items ?? [])))
-                    @if (Auth::user()->role!='admin')
+                @if ($sbRole === 'admin' || in_array('category.main', $sbMenus))
+                    @if ($sbRole !== 'admin')
                         <li class="slide__category"><span class="category-name">Store</span></li>
                     @endif
                     <li class="slide has-sub {{ (!empty($category_parent_menu) && $category_parent_menu == true)?'active open':'' }}">
@@ -62,12 +67,12 @@
                             <li class="slide side-menu__label1">
                                 <a href="javascript:void(0)">Categories</a>
                             </li>
-                            @if (Auth::user()->role=='admin' || in_array('category.all', $menu_items ?? []))
+                            @if ($sbRole === 'admin' || in_array('category.all', $sbMenus))
                             <li class="slide {{ (!empty($category_menu) && $category_menu == true)?'active':'' }}">
                                 <a href="{{ url('product-categories') }}" class="side-menu__item {{ (!empty($category_menu) && $category_menu == true)?'active':'' }}">Categories</a>
                             </li>
                             @endif
-                            @if (Auth::user()->role=='admin' || in_array('category.sub', $menu_items ?? []))
+                            @if ($sbRole === 'admin' || in_array('category.sub', $sbMenus))
                             <li class="slide {{ (!empty($sub_category_menu) && $sub_category_menu == true)?'active':'' }}">
                                 <a href="{{ url('product-sub-categories') }}" class="side-menu__item {{ (!empty($sub_category_menu) && $sub_category_menu == true)?'active':'' }}">Sub Categories</a>
                             </li>
@@ -76,7 +81,7 @@
                     </li>
                 @endif
 
-                @if (Auth::check() && Auth::user()->role=='admin')
+                @if ($sbRole === 'admin')
                     <li class="slide has-sub {{ (!empty($order_menu) && $order_menu == true)?'active open':'' }}">
                         <a href="javascript:void(0);" class="side-menu__item {{ (!empty($order_menu) && $order_menu == true)?'active':'' }}">
                             <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><path d="M184,184H69.8L41.9,30.6A8,8,0,0,0,34.1,24H16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="80" cy="204" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><circle cx="184" cy="204" r="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><path d="M62.5,144H188.1a15.9,15.9,0,0,0,15.7-13.1L216,64H48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>
@@ -101,7 +106,7 @@
 
                 <!-- Start::slide -->
                 <li class="slide__category"><span class="category-name">Social</span></li>
-                @if (Auth::check() && Auth::user()->role=='admin' || Auth::user()->role=='marketing' || in_array('blog.main',$menu_items))
+                @if (in_array($sbRole, ['admin','marketing'], true) || in_array('blog.main', $sbMenus))
                 <li class="slide has-sub {{ (!empty($blog) && $blog == true)?'active open':'' }}">
                     <a href="javascript:void(0);" class="side-menu__item {{ (!empty($blog) && $blog == true)?'active':'' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"/><polyline points="32 176 128 232 224 176" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polyline points="32 128 128 184 224 128" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/><polygon points="32 80 128 136 224 80 128 24 32 80" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"/></svg>
@@ -112,17 +117,17 @@
                         <li class="slide side-menu__label1">
                             <a href="javascript:void(0)">Blogs</a>
                         </li>
-                        @if (Auth::check() && Auth::user()->role=='admin' || Auth::user()->role=='marketing' || in_array('blog.add',$menu_items))
+                        @if (in_array($sbRole, ['admin','marketing'], true) || in_array('blog.add', $sbMenus))
                         <li class="slide {{ (!empty($add_blog) && $add_blog == true)?'active':'' }}">
                             <a href="{{ url('create-blog') }}" class="side-menu__item {{ (!empty($add_blog) && $add_blog == true)?'active':'' }}">Add Blog</a>
                         </li>
                         @endif
-                        @if (Auth::check() && Auth::user()->role=='admin' || Auth::user()->role=='marketing' || in_array('blog.all',$menu_items))
+                        @if (in_array($sbRole, ['admin','marketing'], true) || in_array('blog.all', $sbMenus))
                         <li class="slide {{ (!empty($blog_list_menu) && $blog_list_menu == true)?'active':'' }}">
                             <a href="{{ url('list-blog') }}" class="side-menu__item {{ (!empty($blog_list_menu) && $blog_list_menu == true)?'active':'' }}">All Blog</a>
                         </li>
                         @endif
-                        @if (Auth::check() && Auth::user()->role=='admin' || Auth::user()->role=='marketing' || in_array('blog.category',$menu_items))
+                        @if (in_array($sbRole, ['admin','marketing'], true) || in_array('blog.category', $sbMenus))
                         <li class="slide {{ (!empty($blog_categories_menu1) && $blog_categories_menu1 == true)?'active':'' }}">
                             <a href="{{ url('blog-categories') }}" class="side-menu__item {{ (!empty($blog_categories_menu1) && $blog_categories_menu1 == true)?'active':'' }}">Blog Categories</a>
                         </li>
@@ -132,7 +137,7 @@
                 @endif
 
                 <li class="slide__category"><span class="category-name">Office</span></li>
-                @if (Auth::check() && Auth::user()->role=='admin' || in_array('user.main',$menu_items))
+                @if ($sbRole === 'admin' || in_array('user.main', $sbMenus))
                 <li class="slide has-sub {{ (!empty($user_menu) && $user_menu == true)?'active open':'' }}">
                     <a href="javascript:void(0);" class="side-menu__item {{ (!empty($user_menu) && $user_menu == true)?'active':'' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-people-fill" viewBox="0 0 16 16">
@@ -145,12 +150,12 @@
                         <li class="slide side-menu__label1">
                             <a href="javascript:void(0)">Users</a>
                         </li>
-                        @if (Auth::check() && Auth::user()->role=='admin' || in_array('user.add',$menu_items))
+                        @if ($sbRole === 'admin' || in_array('user.add', $sbMenus))
                         <li class="slide {{ (!empty($add_user_menu) && $add_user_menu == true)?'active':'' }}">
                             <a href="{{ url('add-user') }}" class="side-menu__item {{ (!empty($add_user_menu) && $add_user_menu == true)?'active':'' }}">Add User</a>
                         </li>
                         @endif
-                        @if (Auth::check() && Auth::user()->role=='admin' || in_array('user.all',$menu_items))
+                        @if ($sbRole === 'admin' || in_array('user.all', $sbMenus))
                         <li class="slide {{ (!empty($all_user_menu) && $all_user_menu == true)?'active':'' }}">
                             <a href="{{ url('all-user') }}" class="side-menu__item {{ (!empty($all_user_menu) && $all_user_menu == true)?'active':'' }}">All User</a>
                         </li>
@@ -159,7 +164,7 @@
                 </li>
                 @endif
 
-                @if (Auth::check() && Auth::user()->role=='admin')
+                @if ($sbRole === 'admin')
                 <li class="slide has-sub {{ (!empty($setting_menu) && $setting_menu == true)?'active open':'' }}">
                     <a href="javascript:void(0);" class="side-menu__item {{ (!empty($setting_menu) && $setting_menu == true)?'active':'' }}">
                         <svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" viewBox="0 0 256 256"><rect width="256" height="256" fill="none"></rect><path d="M32,216V56a8,8,0,0,1,8-8H216a8,8,0,0,1,8,8V216l-32-16-32,16-32-16L96,216,64,200Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></path><line x1="144" y1="112" x2="192" y2="112" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line><line x1="144" y1="144" x2="192" y2="144" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></line><rect x="64" y="96" width="48" height="64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="16"></rect></svg>

@@ -19,8 +19,8 @@
     <meta name="robots" content="{{ $seoRobots }}">
     <meta name="author" content="{{ $seoSiteName }}">
     <meta name="theme-color" content="{{ config('seo.theme_color') }}">
+    <link rel="icon" type="image/x-icon" href="{{ asset('bdmegashop/dist/favicon/favicon.ico') }}">
     <link rel="canonical" href="{{ $seoCanonical }}">
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
     <link rel="apple-touch-icon" href="{{ asset(config('seo.logo')) }}">
 
     {{-- Open Graph (Facebook, WhatsApp, Messenger, LinkedIn) --}}

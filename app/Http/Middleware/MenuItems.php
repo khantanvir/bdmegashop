@@ -19,10 +19,12 @@ class MenuItems
     {
         $menu_items = [];
         if(Auth::check()){
-            $get_roles = RoleAssign::with('sub_menu_item')->where('user_id',Auth::user()->id)->get();
-            if($get_roles){
-                foreach ($get_roles as $key => $value) {
-                    $menu_items[] = $value->sub_menu_item->process;
+            $get_roles = RoleAssign::with('sub_menu_item')->where('user_id', Auth::id())->get();
+            foreach ($get_roles as $value) {
+                // Skip assignments whose sub-menu was deleted (relation returns null).
+                $process = $value->sub_menu_item->process ?? null;
+                if (!empty($process)) {
+                    $menu_items[] = $process;
                 }
             }
         }

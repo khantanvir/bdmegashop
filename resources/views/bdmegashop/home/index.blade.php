@@ -11,7 +11,7 @@
         display: flex;
         align-items: center;
         overflow: hidden;
-        background-color: #062417;
+        background-color: #0b2545;
         padding: 70px 0;
     }
 
@@ -41,9 +41,9 @@
         inset: 0;
         background: linear-gradient(
             95deg,
-            rgba(6, 36, 23, 0.92) 0%,
-            rgba(6, 36, 23, 0.78) 48%,
-            rgba(6, 36, 23, 0.35) 100%
+            rgba(11, 37, 69, 0.92) 0%,
+            rgba(11, 37, 69, 0.78) 48%,
+            rgba(11, 37, 69, 0.35) 100%
         );
         z-index: 2;
     }
@@ -53,7 +53,7 @@
         width: 480px;
         height: 480px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(11, 122, 61, 0.35) 0%, rgba(11, 122, 61, 0) 70%);
+        background: radial-gradient(circle, rgba(2, 132, 199, 0.35) 0%, rgba(2, 132, 199, 0) 70%);
         top: -120px;
         left: -100px;
         z-index: 2;
@@ -100,10 +100,10 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: rgba(11, 122, 61, 0.25);
-        border: 1px solid rgba(95, 212, 122, 0.45);
+        background: rgba(2, 132, 199, 0.25);
+        border: 1px solid rgba(56, 189, 248, 0.45);
         backdrop-filter: blur(8px);
-        color: #a7e8b6;
+        color: #bae6fd;
         font-size: 13px;
         font-weight: 700;
         padding: 8px 18px;
@@ -123,14 +123,14 @@
     }
 
     .bms-hero-heading span {
-        background: linear-gradient(90deg, #5fd47a 0%, #7ee29a 100%);
+        background: linear-gradient(90deg, #38bdf8 0%, #7dd3fc 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
 
     .bms-hero-subtext {
         font-size: 17px;
-        color: #cdd7d1;
+        color: #cbd5e1;
         line-height: 1.75;
         max-width: 600px;
         margin-bottom: 32px;
@@ -140,20 +140,20 @@
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        background: linear-gradient(135deg, #0b7a3d 0%, #035c2d 100%);
+        background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
         color: #ffffff !important;
         font-size: 15px;
         font-weight: 700;
         padding: 15px 32px;
         border-radius: 50px;
         text-decoration: none !important;
-        box-shadow: 0 10px 25px rgba(11, 122, 61, 0.4);
+        box-shadow: 0 10px 25px rgba(2, 132, 199, 0.4);
         transition: all 0.25s ease;
     }
 
     .bms-hero-btn-primary:hover {
         transform: translateY(-3px);
-        box-shadow: 0 14px 30px rgba(11, 122, 61, 0.55);
+        box-shadow: 0 14px 30px rgba(2, 132, 199, 0.55);
     }
 
     .bms-hero-btn-glass {
@@ -196,7 +196,7 @@
 
     .bms-hero-metric-item span {
         font-size: 13px;
-        color: #97a39c;
+        color: #94a3b8;
     }
 
     /* Floating Glass Promo Card on Right Side of Hero */
@@ -252,8 +252,8 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 1px;
-        color: #0b7a3d;
-        background: rgba(11, 122, 61, 0.08);
+        color: #0284c7;
+        background: rgba(2, 132, 199, 0.08);
         padding: 4px 12px;
         border-radius: 20px;
         margin-bottom: 8px;
@@ -262,7 +262,7 @@
     .bms-sec-title {
         font-size: 32px;
         font-weight: 800;
-        color: #062417;
+        color: #0b2545;
         margin: 0;
     }
 
@@ -272,8 +272,8 @@
         gap: 8px;
         font-size: 14px;
         font-weight: 700;
-        color: #0b7a3d !important;
-        background: rgba(11, 122, 61, 0.08);
+        color: #0284c7 !important;
+        background: rgba(2, 132, 199, 0.08);
         padding: 10px 20px;
         border-radius: 50px;
         text-decoration: none !important;
@@ -281,7 +281,7 @@
     }
 
     .bms-sec-link:hover {
-        background: #0b7a3d;
+        background: #0284c7;
         color: #ffffff !important;
     }
 
@@ -294,14 +294,14 @@
         flex-direction: column;
         justify-content: space-between;
         background: #ffffff;
-        border: 1.5px solid #e2e9e4;
+        border: 1.5px solid #e2e8f0;
         border-radius: 20px;
         padding: 24px 22px 20px;
         height: 100%;
         text-decoration: none !important;
         overflow: hidden;
         transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 4px 16px rgba(6, 36, 23, 0.04);
+        box-shadow: 0 4px 16px rgba(11, 37, 69, 0.04);
         z-index: 1;
     }
 
@@ -312,7 +312,7 @@
         left: 0;
         right: 0;
         height: 4px;
-        background: var(--cat-grad, linear-gradient(90deg, #0b7a3d, #16a330));
+        background: var(--cat-grad, linear-gradient(90deg, #0284c7, #0ea5e9));
         opacity: 0.85;
         transition: height 0.3s ease;
     }
@@ -323,7 +323,7 @@
         width: 130px;
         height: 130px;
         border-radius: 50%;
-        background: var(--cat-soft, rgba(11, 122, 61, 0.06));
+        background: var(--cat-soft, rgba(2, 132, 199, 0.06));
         top: -45px;
         right: -45px;
         transition: transform 0.4s ease;
@@ -333,7 +333,7 @@
     .bms-cat-card:hover {
         border-color: transparent;
         transform: translateY(-7px);
-        box-shadow: 0 20px 38px rgba(6, 36, 23, 0.10);
+        box-shadow: 0 20px 38px rgba(11, 37, 69, 0.10);
     }
 
     .bms-cat-card:hover::before {
@@ -355,13 +355,13 @@
         width: 58px;
         height: 58px;
         border-radius: 16px;
-        background: var(--cat-grad, linear-gradient(135deg, #0b7a3d 0%, #16a330 100%));
+        background: var(--cat-grad, linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%));
         color: #ffffff;
         display: inline-flex;
         align-items: center;
         justify-content: center;
         font-size: 22px;
-        box-shadow: 0 10px 20px var(--cat-shadow, rgba(11, 122, 61, 0.25));
+        box-shadow: 0 10px 20px var(--cat-shadow, rgba(2, 132, 199, 0.25));
         overflow: hidden;
         flex-shrink: 0;
         transition: transform 0.3s ease;
@@ -383,8 +383,8 @@
         gap: 5px;
         font-size: 11px;
         font-weight: 700;
-        color: var(--cat-color, #0b7a3d);
-        background: var(--cat-soft, rgba(11, 122, 61, 0.1));
+        color: var(--cat-color, #0284c7);
+        background: var(--cat-soft, rgba(2, 132, 199, 0.1));
         padding: 5px 11px;
         border-radius: 50px;
         letter-spacing: 0.3px;
@@ -393,19 +393,19 @@
     .bms-cat-title {
         font-size: 17px;
         font-weight: 800;
-        color: #062417;
+        color: #0b2545;
         margin: 0 0 6px 0;
         line-height: 1.35;
         transition: color 0.2s ease;
     }
 
     .bms-cat-card:hover .bms-cat-title {
-        color: var(--cat-color, #0b7a3d);
+        color: var(--cat-color, #0284c7);
     }
 
     .bms-cat-sub {
         font-size: 12.5px;
-        color: #65736c;
+        color: #64748b;
         margin: 0 0 16px 0;
         line-height: 1.5;
         display: -webkit-box;
@@ -419,10 +419,10 @@
         align-items: center;
         justify-content: space-between;
         padding-top: 13px;
-        border-top: 1px dashed #e2e9e4;
+        border-top: 1px dashed #e2e8f0;
         font-size: 12.5px;
         font-weight: 700;
-        color: #48564f;
+        color: #475569;
         transition: color 0.2s ease;
     }
 
@@ -430,8 +430,8 @@
         width: 28px;
         height: 28px;
         border-radius: 50%;
-        background: #f1f5f2;
-        color: #48564f;
+        background: #f1f5f9;
+        color: #475569;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -440,11 +440,11 @@
     }
 
     .bms-cat-card:hover .bms-cat-footer {
-        color: var(--cat-color, #0b7a3d);
+        color: var(--cat-color, #0284c7);
     }
 
     .bms-cat-card:hover .bms-cat-arrow {
-        background: var(--cat-grad, linear-gradient(135deg, #0b7a3d 0%, #16a330 100%));
+        background: var(--cat-grad, linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%));
         color: #ffffff;
         transform: translateX(4px);
     }
@@ -454,7 +454,7 @@
        ============================================================ */
     .bms-review-sec {
         padding: 75px 0 85px;
-        background: linear-gradient(180deg, #f7faf8 0%, #edf7f1 100%);
+        background: linear-gradient(180deg, #f8fafc 0%, #f0f9ff 100%);
         position: relative;
         overflow: hidden;
     }
@@ -465,7 +465,7 @@
         width: 380px;
         height: 380px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(11, 122, 61, 0.08) 0%, transparent 70%);
+        background: radial-gradient(circle, rgba(2, 132, 199, 0.08) 0%, transparent 70%);
         top: -120px;
         left: -120px;
         pointer-events: none;
@@ -476,10 +476,10 @@
         align-items: center;
         gap: 10px;
         background: #ffffff;
-        border: 1px solid #e2e9e4;
+        border: 1px solid #e2e8f0;
         padding: 10px 18px;
         border-radius: 50px;
-        box-shadow: 0 4px 15px rgba(6, 36, 23, 0.05);
+        box-shadow: 0 4px 15px rgba(11, 37, 69, 0.05);
     }
 
     .bms-review-rating-pill .stars {
@@ -491,12 +491,12 @@
     .bms-review-rating-pill .score {
         font-size: 13px;
         font-weight: 800;
-        color: #062417;
+        color: #0b2545;
     }
 
     .bms-review-card {
         background: #ffffff;
-        border: 1px solid #e2e9e4;
+        border: 1px solid #e2e8f0;
         border-radius: 20px;
         padding: 28px 24px;
         height: 100%;
@@ -506,7 +506,7 @@
         position: relative;
         overflow: hidden;
         transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 6px 20px rgba(6, 36, 23, 0.04);
+        box-shadow: 0 6px 20px rgba(11, 37, 69, 0.04);
     }
 
     .bms-review-card::before {
@@ -516,13 +516,13 @@
         left: 0;
         right: 0;
         height: 4px;
-        background: var(--rev-grad, linear-gradient(90deg, #0b7a3d, #16a330));
+        background: var(--rev-grad, linear-gradient(90deg, #0284c7, #0ea5e9));
     }
 
     .bms-review-card:hover {
         transform: translateY(-7px);
-        box-shadow: 0 20px 40px rgba(6, 36, 23, 0.10);
-        border-color: #cdd7d1;
+        box-shadow: 0 20px 40px rgba(11, 37, 69, 0.10);
+        border-color: #cbd5e1;
     }
 
     .bms-review-quote-icon {
@@ -530,13 +530,13 @@
         top: 18px;
         right: 22px;
         font-size: 38px;
-        color: #f1f5f2;
+        color: #f1f5f9;
         pointer-events: none;
         transition: color 0.3s ease, transform 0.3s ease;
     }
 
     .bms-review-card:hover .bms-review-quote-icon {
-        color: rgba(11, 122, 61, 0.10);
+        color: rgba(2, 132, 199, 0.10);
         transform: scale(1.1) rotate(-6deg);
     }
 
@@ -555,8 +555,8 @@
         gap: 5px;
         font-size: 11px;
         font-weight: 700;
-        color: #16a330;
-        background: rgba(22, 163, 48, 0.1);
+        color: #0ea5e9;
+        background: rgba(14, 165, 233, 0.1);
         padding: 3px 10px;
         border-radius: 50px;
         margin-left: 8px;
@@ -566,9 +566,9 @@
         display: inline-block;
         font-size: 11.5px;
         font-weight: 700;
-        color: #48564f;
-        background: #f7faf8;
-        border: 1px solid #e2e9e4;
+        color: #475569;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
         padding: 4px 11px;
         border-radius: 8px;
         margin-bottom: 14px;
@@ -577,7 +577,7 @@
     .bms-review-text {
         font-size: 14px;
         line-height: 1.7;
-        color: #2f3d36;
+        color: #334155;
         margin-bottom: 22px;
         position: relative;
         z-index: 1;
@@ -588,7 +588,7 @@
         align-items: center;
         gap: 12px;
         padding-top: 16px;
-        border-top: 1px solid #f1f5f2;
+        border-top: 1px solid #f1f5f9;
     }
 
     .bms-review-author .bms-review-avatar,
@@ -597,7 +597,7 @@
         height: 46px;
         min-width: 46px;
         border-radius: 50%;
-        background: var(--rev-grad, linear-gradient(135deg, #0b7a3d 0%, #16a330 100%));
+        background: var(--rev-grad, linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%));
         color: #ffffff !important;
         display: inline-flex !important;
         align-items: center;
@@ -608,20 +608,20 @@
         font-weight: 800;
         letter-spacing: 0.5px;
         flex-shrink: 0;
-        box-shadow: 0 6px 14px rgba(6, 36, 23, 0.12);
+        box-shadow: 0 6px 14px rgba(11, 37, 69, 0.12);
     }
 
     .bms-review-author h6 {
         font-size: 15px;
         font-weight: 800;
-        color: #062417;
+        color: #0b2545;
         margin: 0 0 2px 0;
     }
 
     .bms-review-author .bms-review-role {
         font-size: 12px;
         font-weight: 600;
-        color: #65736c;
+        color: #64748b;
         display: block;
     }
 
@@ -630,11 +630,11 @@
        ============================================================ */
     .bms-pcard {
         background: #ffffff;
-        border: 1px solid #e2e9e4;
+        border: 1px solid #e2e8f0;
         border-radius: 16px;
         overflow: hidden;
         transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 4px 14px rgba(6, 36, 23, 0.04);
+        box-shadow: 0 4px 14px rgba(11, 37, 69, 0.04);
         height: 100%;
         display: flex;
         flex-direction: column;
@@ -643,15 +643,15 @@
 
     .bms-pcard:hover {
         transform: translateY(-6px);
-        box-shadow: 0 18px 38px rgba(6, 36, 23, 0.12);
-        border-color: #cdd7d1;
+        box-shadow: 0 18px 38px rgba(11, 37, 69, 0.12);
+        border-color: #cbd5e1;
     }
 
     .bms-pcard-thumb {
         position: relative;
         width: 100%;
         height: 265px;
-        background: #f7faf8;
+        background: #f8fafc;
         overflow: hidden;
         display: flex;
         align-items: center;
@@ -698,7 +698,7 @@
     }
 
     .bms-badge-tag {
-        background: rgba(6, 36, 23, 0.8);
+        background: rgba(11, 37, 69, 0.8);
         backdrop-filter: blur(4px);
         color: #ffffff;
         font-size: 11px;
@@ -734,9 +734,9 @@
         height: 38px;
         border-radius: 50%;
         background: #ffffff;
-        color: #17261e;
-        border: 1px solid #e2e9e4;
-        box-shadow: 0 4px 12px rgba(6, 36, 23, 0.12);
+        color: #0b2545;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 4px 12px rgba(11, 37, 69, 0.12);
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -746,9 +746,9 @@
     }
 
     .bms-pcard-icon-btn:hover {
-        background: #0b7a3d;
+        background: #0284c7;
         color: #ffffff !important;
-        border-color: #0b7a3d;
+        border-color: #0284c7;
     }
 
     .bms-pcard-body {
@@ -763,14 +763,14 @@
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.5px;
-        color: #0b7a3d;
+        color: #0284c7;
         margin-bottom: 6px;
     }
 
     .bms-pcard-title {
         font-size: 16px;
         font-weight: 700;
-        color: #062417 !important;
+        color: #0b2545 !important;
         text-decoration: none !important;
         line-height: 1.4;
         margin-bottom: 10px;
@@ -783,7 +783,7 @@
     }
 
     .bms-pcard-title:hover {
-        color: #0b7a3d !important;
+        color: #0284c7 !important;
     }
 
     .bms-pcard-price-row {
@@ -797,12 +797,12 @@
     .bms-pcard-price {
         font-size: 18px;
         font-weight: 800;
-        color: #062417;
+        color: #0b2545;
     }
 
     .bms-pcard-old-price {
         font-size: 13px;
-        color: #97a39c;
+        color: #94a3b8;
         text-decoration: line-through;
     }
 
@@ -811,7 +811,7 @@
         padding: 11px 16px;
         border-radius: 10px;
         border: 0;
-        background: linear-gradient(135deg, #0b7a3d 0%, #035c2d 100%);
+        background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
         color: #ffffff;
         font-size: 14px;
         font-weight: 700;
@@ -821,12 +821,12 @@
         justify-content: center;
         gap: 8px;
         transition: all 0.22s ease;
-        box-shadow: 0 4px 12px rgba(11, 122, 61, 0.22);
+        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
     }
 
     .bms-pcard-cart-btn:hover {
-        background: linear-gradient(135deg, #035c2d 0%, #024d25 100%);
-        box-shadow: 0 6px 18px rgba(11, 122, 61, 0.35);
+        background: linear-gradient(135deg, #0369a1 0%, #075985 100%);
+        box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
         transform: translateY(-1px);
     }
 
@@ -835,7 +835,7 @@
        ============================================================ */
     .bms-why-section {
         padding: 75px 0;
-        background: linear-gradient(135deg, #062417 0%, #17261e 100%);
+        background: linear-gradient(135deg, #0b2545 0%, #0b2545 100%);
         color: #ffffff;
         position: relative;
         overflow: hidden;
@@ -861,7 +861,7 @@
         bottom: 22px;
         left: 22px;
         right: 22px;
-        background: rgba(6, 36, 23, 0.88);
+        background: rgba(11, 37, 69, 0.88);
         backdrop-filter: blur(10px);
         border: 1px solid rgba(255, 255, 255, 0.18);
         border-radius: 14px;
@@ -875,7 +875,7 @@
         width: 48px;
         height: 48px;
         border-radius: 12px;
-        background: #0b7a3d;
+        background: #0284c7;
         color: #ffffff;
         display: inline-flex;
         align-items: center;
@@ -898,7 +898,7 @@
 
     .bms-why-feature-card:hover {
         background: rgba(255, 255, 255, 0.11);
-        border-color: rgba(95, 212, 122, 0.4);
+        border-color: rgba(56, 189, 248, 0.4);
         transform: translateY(-3px);
     }
 
@@ -906,8 +906,8 @@
         width: 42px;
         height: 42px;
         border-radius: 10px;
-        background: rgba(11, 122, 61, 0.25);
-        color: #5fd47a;
+        background: rgba(2, 132, 199, 0.25);
+        color: #38bdf8;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -924,7 +924,7 @@
 
     .bms-why-feature-card p {
         font-size: 13px;
-        color: #97a39c;
+        color: #94a3b8;
         margin: 0;
         line-height: 1.5;
     }
@@ -960,7 +960,7 @@
                     <p class="bms-hero-subtext bms-fade-up-3">
                         BD Mega Shop offers 100% genuine electronics, home essentials, fashion accessories, and smart gadgets at affordable prices with fast nationwide delivery.
                     </p>
-                    <div class="d-flex flex-wrap align-items-center bms-fade-up-3" style="gap: 14px;">
+                    <div class="flex-wrap d-flex align-items-center bms-fade-up-3" style="gap: 14px;">
                         <a href="{{ url('products') }}" class="bms-hero-btn-primary">
                             Shop Now <i class="fas fa-arrow-right"></i>
                         </a>
@@ -989,19 +989,19 @@
                     <div class="bms-hero-floating-card">
                         <span class="bms-hero-floating-badge">✨ Exclusive Benefits</span>
                         <h4 style="font-weight: 800; color: #fff; margin-bottom: 12px;">Shop With Complete Confidence</h4>
-                        <p style="font-size: 14px; color: #e2e9e4; line-height: 1.6; margin-bottom: 18px;">
+                        <p style="font-size: 14px; color: #e2e8f0; line-height: 1.6; margin-bottom: 18px;">
                             Every order is quality-checked before dispatch and backed by our dedicated customer support team.
                         </p>
-                        <div class="d-flex align-items-center mb-3" style="gap: 12px;">
-                            <i class="fas fa-check-circle" style="color: #4ade80; font-size: 18px;"></i>
+                        <div class="mb-3 d-flex align-items-center" style="gap: 12px;">
+                            <i class="fas fa-check-circle" style="color: #38bdf8; font-size: 18px;"></i>
                             <span style="font-size: 14px; font-weight: 600;">Fast 3-Day Nationwide Delivery</span>
                         </div>
-                        <div class="d-flex align-items-center mb-3" style="gap: 12px;">
-                            <i class="fas fa-check-circle" style="color: #4ade80; font-size: 18px;"></i>
+                        <div class="mb-3 d-flex align-items-center" style="gap: 12px;">
+                            <i class="fas fa-check-circle" style="color: #38bdf8; font-size: 18px;"></i>
                             <span style="font-size: 14px; font-weight: 600;">Easy Return &amp; Replacement Support</span>
                         </div>
                         <div class="d-flex align-items-center" style="gap: 12px;">
-                            <i class="fas fa-check-circle" style="color: #4ade80; font-size: 18px;"></i>
+                            <i class="fas fa-check-circle" style="color: #38bdf8; font-size: 18px;"></i>
                             <span style="font-size: 14px; font-weight: 600;">Cash on Delivery &amp; bKash Accepted</span>
                         </div>
                     </div>
@@ -1016,24 +1016,24 @@
     @php
         $catThemes = [
             [
-                'grad'   => 'linear-gradient(135deg, #0b7a3d 0%, #16a330 100%)',
-                'soft'   => 'rgba(11, 122, 61, 0.09)',
-                'shadow' => 'rgba(11, 122, 61, 0.25)',
-                'color'  => '#0b7a3d',
+                'grad'   => 'linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%)',
+                'soft'   => 'rgba(2, 132, 199, 0.09)',
+                'shadow' => 'rgba(2, 132, 199, 0.25)',
+                'color'  => '#0284c7',
                 'icon'   => 'fas fa-layer-group',
             ],
             [
-                'grad'   => 'linear-gradient(135deg, #0e6b4f 0%, #1f9e78 100%)',
-                'soft'   => 'rgba(14, 107, 79, 0.09)',
-                'shadow' => 'rgba(14, 107, 79, 0.25)',
-                'color'  => '#0e6b4f',
+                'grad'   => 'linear-gradient(135deg, #0b2545 0%, #0284c7 100%)',
+                'soft'   => 'rgba(11, 37, 69, 0.09)',
+                'shadow' => 'rgba(11, 37, 69, 0.25)',
+                'color'  => '#0b2545',
                 'icon'   => 'fas fa-bolt',
             ],
             [
-                'grad'   => 'linear-gradient(135deg, #16a330 0%, #0b7a3d 100%)',
-                'soft'   => 'rgba(22, 163, 48, 0.09)',
-                'shadow' => 'rgba(22, 163, 48, 0.25)',
-                'color'  => '#0b7a3d',
+                'grad'   => 'linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%)',
+                'soft'   => 'rgba(14, 165, 233, 0.09)',
+                'shadow' => 'rgba(14, 165, 233, 0.25)',
+                'color'  => '#0284c7',
                 'icon'   => 'fas fa-gem',
             ],
             [
@@ -1044,10 +1044,10 @@
                 'icon'   => 'fas fa-fire',
             ],
             [
-                'grad'   => 'linear-gradient(135deg, #1f9e78 0%, #035c2d 100%)',
-                'soft'   => 'rgba(31, 158, 120, 0.09)',
-                'shadow' => 'rgba(31, 158, 120, 0.25)',
-                'color'  => '#0e6b4f',
+                'grad'   => 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)',
+                'soft'   => 'rgba(2, 132, 199, 0.09)',
+                'shadow' => 'rgba(2, 132, 199, 0.25)',
+                'color'  => '#0b2545',
                 'icon'   => 'fas fa-headphones-alt',
             ],
             [
@@ -1065,15 +1065,15 @@
                 'icon'   => 'fas fa-star',
             ],
             [
-                'grad'   => 'linear-gradient(135deg, #0b7a3d 0%, #0a5640 100%)',
-                'soft'   => 'rgba(11, 122, 61, 0.09)',
-                'shadow' => 'rgba(11, 122, 61, 0.25)',
-                'color'  => '#0b7a3d',
+                'grad'   => 'linear-gradient(135deg, #0284c7 0%, #075985 100%)',
+                'soft'   => 'rgba(2, 132, 199, 0.09)',
+                'shadow' => 'rgba(2, 132, 199, 0.25)',
+                'color'  => '#0284c7',
                 'icon'   => 'fas fa-shopping-bag',
             ],
         ];
     @endphp
-    <section class="bms-sec-wrap pb-2">
+    {{-- <section class="pb-2 bms-sec-wrap">
         <div class="container">
             <div class="bms-sec-header">
                 <div>
@@ -1089,7 +1089,7 @@
                 @php
                     $theme = $catThemes[$index % count($catThemes)];
                 @endphp
-                <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                <div class="mb-4 col-lg-3 col-md-4 col-sm-6">
                     <a href="{{ url('products?category=' . $cat->id) }}"
                        class="bms-cat-card"
                        style="--cat-grad: {{ $theme['grad'] }}; --cat-soft: {{ $theme['soft'] }}; --cat-shadow: {{ $theme['shadow'] }}; --cat-color: {{ $theme['color'] }};">
@@ -1118,7 +1118,7 @@
                 @endforeach
             </div>
         </div>
-    </section>
+    </section> --}}
     @endif
     <!-- Shop by Category Section End -->
 
@@ -1144,7 +1144,7 @@
                             ? round((($regPrice - $sellPrice) / $regPrice) * 100)
                             : (int) ($product->discount ?? 0);
                     @endphp
-                    <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
+                    <div class="mb-4 col-6 col-lg-3 col-md-6 col-sm-6">
                         <div class="bms-pcard">
                             <div class="bms-pcard-thumb">
                                 <div class="bms-pcard-badges">
@@ -1197,8 +1197,8 @@
                         </div>
                     </div>
                 @empty
-                    <div class="col-12 text-center py-5">
-                        <p class="text-muted mb-0">No Featured Products Found</p>
+                    <div class="py-5 text-center col-12">
+                        <p class="mb-0 text-muted">No Featured Products Found</p>
                     </div>
                 @endforelse
             </div>
@@ -1210,7 +1210,7 @@
     <section class="bms-why-section">
         <div class="container">
             <div class="row align-items-center">
-                <div class="col-lg-5 mb-4 mb-lg-0">
+                <div class="mb-4 col-lg-5 mb-lg-0">
                     <div class="bms-why-img-wrapper">
                         <img src="{{ asset('bdmegashop/dist/images/feature/medicine.jpg') }}" alt="Why Shop with BD Mega Shop">
                         <div class="bms-why-floating-badge">
@@ -1219,23 +1219,23 @@
                             </div>
                             <div>
                                 <h6 style="color: #fff; font-weight: 700; margin: 0 0 2px;">100% Quality &amp; Trust</h6>
-                                <p style="color: #cdd7d1; font-size: 12px; margin: 0;">Verified products &amp; nationwide doorstep delivery</p>
+                                <p style="color: #cbd5e1; font-size: 12px; margin: 0;">Verified products &amp; nationwide doorstep delivery</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-lg-7 pl-lg-5">
-                    <span class="bms-hero-pill mb-3">Why Choose Us</span>
+                    <span class="mb-3 bms-hero-pill">Why Choose Us</span>
                     <h2 style="font-size: 36px; font-weight: 800; color: #ffffff; margin-bottom: 14px;">
                         Why Shop with BD Mega Shop
                     </h2>
-                    <p style="font-size: 16px; color: #cdd7d1; line-height: 1.7; margin-bottom: 28px;">
+                    <p style="font-size: 16px; color: #cbd5e1; line-height: 1.7; margin-bottom: 28px;">
                         Enjoy smart online shopping with premium quality products, unbeatable prices, responsive support, and fast delivery service across all 64 districts of Bangladesh.
                     </p>
 
                     <div class="row">
-                        <div class="col-md-6 mb-3">
+                        <div class="mb-3 col-md-6">
                             <div class="bms-why-feature-card">
                                 <div class="bms-why-feature-icon"><i class="fas fa-shield-alt"></i></div>
                                 <div>
@@ -1245,7 +1245,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-6 mb-3">
+                        <div class="mb-3 col-md-6">
                             <div class="bms-why-feature-card">
                                 <div class="bms-why-feature-icon"><i class="fas fa-headset"></i></div>
                                 <div>
@@ -1255,7 +1255,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-6 mb-3">
+                        <div class="mb-3 col-md-6">
                             <div class="bms-why-feature-card">
                                 <div class="bms-why-feature-icon"><i class="fas fa-shipping-fast"></i></div>
                                 <div>
@@ -1265,7 +1265,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-6 mb-3">
+                        <div class="mb-3 col-md-6">
                             <div class="bms-why-feature-card">
                                 <div class="bms-why-feature-icon"><i class="fas fa-box-open"></i></div>
                                 <div>
@@ -1309,7 +1309,7 @@
                             ? round((($regPrice - $sellPrice) / $regPrice) * 100)
                             : (int) ($product->discount ?? 0);
                     @endphp
-                    <div class="col-lg-3 col-md-6 col-sm-6 mb-4">
+                    <div class="mb-4 col-6 col-lg-3 col-md-6 col-sm-6">
                         <div class="bms-pcard">
                             <div class="bms-pcard-thumb">
                                 <div class="bms-pcard-badges">
@@ -1362,8 +1362,8 @@
                         </div>
                     </div>
                 @empty
-                    <div class="col-12 text-center py-5">
-                        <p class="text-muted mb-0">No Popular Products Found</p>
+                    <div class="py-5 text-center col-12">
+                        <p class="mb-0 text-muted">No Popular Products Found</p>
                     </div>
                 @endforelse
             </div>
@@ -1393,8 +1393,8 @@
 
             <div class="row">
                 <!-- Review 1 -->
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="bms-review-card" style="--rev-grad: linear-gradient(135deg, #0b7a3d 0%, #16a330 100%);">
+                <div class="mb-4 col-lg-3 col-md-6">
+                    <div class="bms-review-card" style="--rev-grad: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);">
                         <i class="fas fa-quote-right bms-review-quote-icon"></i>
                         <div>
                             <div class="bms-review-stars">
@@ -1408,14 +1408,14 @@
                                 </span>
                             </div>
                             <span class="bms-review-product-tag">
-                                <i class="fas fa-fan text-primary mr-1"></i> Turbo Fan
+                                <i class="mr-1 fas fa-fan text-primary"></i> Turbo Fan
                             </span>
                             <p class="bms-review-text">
                                 "I had a great experience purchasing a Turbo Fan from BD Mega Shop. Excellent build quality, super fast delivery, and affordable pricing really impressed me!"
                             </p>
                         </div>
                         <div class="bms-review-author">
-                            <div class="bms-review-avatar" style="--rev-grad: linear-gradient(135deg, #0b7a3d 0%, #16a330 100%);">TB</div>
+                            <div class="bms-review-avatar" style="--rev-grad: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);">TB</div>
                             <div>
                                 <h6>Tisha Bushra</h6>
                                 <span class="bms-review-role">Student &bull; Dhaka</span>
@@ -1425,8 +1425,8 @@
                 </div>
 
                 <!-- Review 2 -->
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="bms-review-card" style="--rev-grad: linear-gradient(135deg, #16a330 0%, #0b7a3d 100%);">
+                <div class="mb-4 col-lg-3 col-md-6">
+                    <div class="bms-review-card" style="--rev-grad: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);">
                         <i class="fas fa-quote-right bms-review-quote-icon"></i>
                         <div>
                             <div class="bms-review-stars">
@@ -1440,14 +1440,14 @@
                                 </span>
                             </div>
                             <span class="bms-review-product-tag">
-                                <i class="fas fa-gift text-success mr-1"></i> Kids &amp; Lifestyle
+                                <i class="mr-1 fas fa-gift text-success"></i> Kids &amp; Lifestyle
                             </span>
                             <p class="bms-review-text">
                                 "Today I received a very beautiful product, and the kids are extremely happy and excited after getting it. Truly satisfied with the packaging and quality."
                             </p>
                         </div>
                         <div class="bms-review-author">
-                            <div class="bms-review-avatar" style="--rev-grad: linear-gradient(135deg, #16a330 0%, #0b7a3d 100%);">AR</div>
+                            <div class="bms-review-avatar" style="--rev-grad: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);">AR</div>
                             <div>
                                 <h6>Arifur Rahman</h6>
                                 <span class="bms-review-role">Private Service Provider</span>
@@ -1457,8 +1457,8 @@
                 </div>
 
                 <!-- Review 3 -->
-                <div class="col-lg-3 col-md-6 mb-4">
-                    <div class="bms-review-card" style="--rev-grad: linear-gradient(135deg, #0e6b4f 0%, #1f9e78 100%);">
+                <div class="mb-4 col-lg-3 col-md-6">
+                    <div class="bms-review-card" style="--rev-grad: linear-gradient(135deg, #0b2545 0%, #0284c7 100%);">
                         <i class="fas fa-quote-right bms-review-quote-icon"></i>
                         <div>
                             <div class="bms-review-stars">
@@ -1472,14 +1472,14 @@
                                 </span>
                             </div>
                             <span class="bms-review-product-tag">
-                                <i class="fas fa-wind text-info mr-1"></i> Turbo AC Fan
+                                <i class="mr-1 fas fa-wind text-info"></i> Turbo AC Fan
                             </span>
                             <p class="bms-review-text">
                                 "Loved the Turbo AC Fan from BD Mega Shop! Stylish modern design, powerful cooling performance, and amazing comfort made everyone at home happy."
                             </p>
                         </div>
                         <div class="bms-review-author">
-                            <div class="bms-review-avatar" style="--rev-grad: linear-gradient(135deg, #0e6b4f 0%, #1f9e78 100%);">NM</div>
+                            <div class="bms-review-avatar" style="--rev-grad: linear-gradient(135deg, #0b2545 0%, #0284c7 100%);">NM</div>
                             <div>
                                 <h6>Nusrat Jahan Munna</h6>
                                 <span class="bms-review-role">Lawyer &bull; Verified Buyer</span>
@@ -1489,7 +1489,7 @@
                 </div>
 
                 <!-- Review 4 -->
-                <div class="col-lg-3 col-md-6 mb-4">
+                <div class="mb-4 col-lg-3 col-md-6">
                     <div class="bms-review-card" style="--rev-grad: linear-gradient(135deg, #d6131b 0%, #d81e23 100%);">
                         <i class="fas fa-quote-right bms-review-quote-icon"></i>
                         <div>
@@ -1504,7 +1504,7 @@
                                 </span>
                             </div>
                             <span class="bms-review-product-tag">
-                                <i class="fas fa-headphones-alt text-warning mr-1"></i> Wireless Neckband
+                                <i class="mr-1 fas fa-headphones-alt text-warning"></i> Wireless Neckband
                             </span>
                             <p class="bms-review-text">
                                 "This wireless neckband delivers crystal-clear sound, long-lasting battery backup, a comfortable fit, and an amazing daily music experience."

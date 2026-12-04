@@ -5,19 +5,19 @@
     <title>Invoice {{ $order->order_number }}</title>
     <style>
         * { font-family: DejaVu Sans, sans-serif; }
-        body { font-size: 12px; color: #17261e; margin: 0; }
-        .stripe { height: 6px; background: #0a8f5a; margin-bottom: 18px; }
+        body { font-size: 12px; color: #0b2545; margin: 0; }
+        .stripe { height: 6px; background: #0ea5e9; margin-bottom: 18px; }
         table { width: 100%; border-collapse: collapse; }
         .head td { vertical-align: top; }
-        .title { font-size: 24px; font-weight: bold; color: #065f46; margin: 0; }
+        .title { font-size: 24px; font-weight: bold; color: #0b2545; margin: 0; }
         .muted { color: #6b7280; }
         .box { border: 1px solid #e5e7eb; padding: 10px; vertical-align: top; }
-        .box h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; color: #065f46; }
-        .items th { background: #065f46; color: #fff; padding: 7px; font-size: 11px; text-align: left; }
+        .box h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; color: #0b2545; }
+        .items th { background: #0b2545; color: #fff; padding: 7px; font-size: 11px; text-align: left; }
         .items td { padding: 7px; border-bottom: 1px solid #e5e7eb; }
         .r, .items th.r { text-align: right; }
         .totals td { padding: 5px 7px; }
-        .grand td { font-size: 14px; font-weight: bold; border-top: 2px solid #065f46; }
+        .grand td { font-size: 14px; font-weight: bold; border-top: 2px solid #0b2545; }
         .footer { margin-top: 30px; text-align: center; font-size: 10px; color: #6b7280; }
     </style>
 </head>

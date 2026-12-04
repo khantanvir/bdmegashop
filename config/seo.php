@@ -24,7 +24,7 @@ return [
 
     'locale' => 'en_US',
     'currency' => 'BDT',
-    'theme_color' => '#0b7a3d',
+    'theme_color' => '#0b2545',
 
     'phone' => '+8801732930067',
     'email' => 'info@bdmegashop.com',

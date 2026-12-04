@@ -9,36 +9,37 @@
     <title>{{ (!empty($page_title)) ? $page_title : 'BD Mega Shop | Online Shopping in Bangladesh' }}</title>
     @include('bdmegashop.partials.seo')
     <link rel="stylesheet" href="{{ asset('bdmegashop/dist/main.css') }}">
+    
     <style>
         :root {
-            --bms-primary: #0b7a3d;
-            --bms-primary-dark: #035c2d;
+            --bms-primary: #0284c7;
+            --bms-primary-dark: #0369a1;
             --bms-accent: #d6131b;
-            --bms-dark: #062417;
-            --bms-slate: #48564f;
-            --bms-light: #f7faf8;
-            --bms-border: #e2e9e4;
-            --bms-forest: #024d25;
-            --bms-leaf: #16a330;
+            --bms-dark: #0b2545;
+            --bms-slate: #475569;
+            --bms-light: #f8fafc;
+            --bms-border: #e2e8f0;
+            --bms-forest: #075985;
+            --bms-leaf: #0ea5e9;
             --bms-red: #cf0b0d;
             --bms-red-dark: #a80d14;
-            --bms-mint: #edf7f1;
-            --bms-grad-primary: linear-gradient(135deg, #0b7a3d 0%, #024d25 100%);
+            --bms-mint: #f0f9ff;
+            --bms-grad-primary: linear-gradient(135deg, #0284c7 0%, #075985 100%);
             --bms-grad-red: linear-gradient(135deg, #e0242b 0%, #a80d14 100%);
-            --bms-brand-stripe: linear-gradient(90deg, #cf0b0d 0%, #cf0b0d 33%, #024d25 33%, #024d25 66%, #16a330 66%, #16a330 100%);
-            --bms-shadow-sm: 0 2px 10px rgba(6, 36, 23, 0.05);
-            --bms-shadow-md: 0 14px 34px rgba(6, 36, 23, 0.12);
+            --bms-brand-stripe: linear-gradient(90deg, #0b2545 0%, #0284c7 55%, #0ea5e9 100%);
+            --bms-shadow-sm: 0 2px 10px rgba(11, 37, 69, 0.05);
+            --bms-shadow-md: 0 14px 34px rgba(11, 37, 69, 0.12);
         }
 
         body {
-            background-color: #f7faf8;
-            color: #17261e;
+            background-color: #f8fafc;
+            color: #0b2545;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
 
         h1, h2, h3, h4, h5, h6 {
-            color: #062417;
+            color: #0b2545;
             letter-spacing: -0.2px;
         }
 
@@ -46,8 +47,8 @@
         a:hover { color: var(--bms-primary); }
 
         ::selection {
-            background: rgba(22, 163, 48, 0.22);
-            color: #062417;
+            background: rgba(14, 165, 233, 0.22);
+            color: #0b2545;
         }
 
         :focus-visible {
@@ -57,8 +58,8 @@
 
         /* Brand scrollbar */
         ::-webkit-scrollbar { width: 10px; height: 10px; }
-        ::-webkit-scrollbar-track { background: #eef3ef; }
-        ::-webkit-scrollbar-thumb { background: #9fb8a8; border-radius: 10px; border: 2px solid #eef3ef; }
+        ::-webkit-scrollbar-track { background: #eef2f7; }
+        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 10px; border: 2px solid #eef2f7; }
         ::-webkit-scrollbar-thumb:hover { background: var(--bms-primary); }
 
         /* Brand buttons & utilities (premium gradient finish) */
@@ -67,15 +68,15 @@
             background: var(--bms-grad-primary) !important;
             border-color: var(--bms-primary-dark) !important;
             color: #ffffff !important;
-            box-shadow: 0 6px 16px rgba(11, 122, 61, 0.22);
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.22);
             transition: all 0.22s ease;
         }
 
         .btn.bg-primary:hover,
         .btn-primary:hover,
         .btn-primary:focus {
-            background: linear-gradient(135deg, #0d8a45 0%, #035c2d 100%) !important;
-            box-shadow: 0 10px 22px rgba(11, 122, 61, 0.3);
+            background: linear-gradient(135deg, #0ea5e9 0%, #0369a1 100%) !important;
+            box-shadow: 0 10px 22px rgba(2, 132, 199, 0.3);
             transform: translateY(-1px);
         }
 
@@ -111,7 +112,7 @@
         .form-control:focus,
         .custom-select:focus {
             border-color: var(--bms-primary) !important;
-            box-shadow: 0 0 0 3px rgba(11, 122, 61, 0.12) !important;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12) !important;
         }
 
         .page-item.active .page-link {
@@ -145,8 +146,8 @@
 
         /* Top Announcement Utility Bar */
         .bms-topbar {
-            background: linear-gradient(90deg, #03150d 0%, #062417 45%, #024d25 100%);
-            color: #f7faf8;
+            background: linear-gradient(90deg, #061630 0%, #0b2545 45%, #075985 100%);
+            color: #f8fafc;
             font-size: 13px;
             padding: 8px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -165,7 +166,7 @@
         }
 
         .bms-topbar a {
-            color: #e2e9e4;
+            color: #e2e8f0;
             text-decoration: none;
             transition: color 0.2s ease;
         }
@@ -192,8 +193,8 @@
             z-index: 1030;
             background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(10px);
-            box-shadow: 0 4px 20px rgba(6, 36, 23, 0.06);
-            border-bottom: 1px solid #ebf1ed;
+            box-shadow: 0 4px 20px rgba(11, 37, 69, 0.06);
+            border-bottom: 1px solid #edf2f7;
         }
 
         .header .header-bottom {
@@ -206,7 +207,7 @@
 
         .main-menu li a {
             font-weight: 600 !important;
-            color: #17261e !important;
+            color: #0b2545 !important;
             padding: 8px 14px !important;
             border-radius: 8px;
             transition: all 0.2s ease;
@@ -214,12 +215,12 @@
 
         .main-menu li a:hover,
         .main-menu li a.active {
-            color: #0b7a3d !important;
-            background: rgba(11, 122, 61, 0.07);
+            color: #0284c7 !important;
+            background: rgba(2, 132, 199, 0.07);
         }
 
         .main-menu > li > a.active {
-            box-shadow: inset 0 -2px 0 var(--bms-red);
+            box-shadow: inset 0 -2px 0 var(--bms-leaf);
         }
 
         /* Category & Sub-Category Dropdown in Navbar */
@@ -233,9 +234,9 @@
             left: 0;
             min-width: 260px;
             background: #ffffff;
-            border: 1px solid #e2e9e4;
+            border: 1px solid #e2e8f0;
             border-radius: 14px;
-            box-shadow: 0 16px 38px rgba(6, 36, 23, 0.14);
+            box-shadow: 0 16px 38px rgba(11, 37, 69, 0.14);
             padding: 8px;
             opacity: 0;
             visibility: hidden;
@@ -261,7 +262,7 @@
             padding: 9px 12px !important;
             font-size: 14px !important;
             font-weight: 600 !important;
-            color: #2f3d36 !important;
+            color: #334155 !important;
             border-radius: 9px;
             text-decoration: none;
             transition: all 0.18s ease;
@@ -269,8 +270,8 @@
 
         .bms-nav-dropdown-menu a:hover,
         .bms-nav-cat-item:hover > a {
-            background: rgba(11, 122, 61, 0.08) !important;
-            color: #0b7a3d !important;
+            background: rgba(2, 132, 199, 0.08) !important;
+            color: #0284c7 !important;
         }
 
         .bms-nav-sub-menu {
@@ -279,9 +280,9 @@
             left: calc(100% + 6px);
             min-width: 230px;
             background: #ffffff;
-            border: 1px solid #e2e9e4;
+            border: 1px solid #e2e8f0;
             border-radius: 14px;
-            box-shadow: 0 16px 38px rgba(6, 36, 23, 0.14);
+            box-shadow: 0 16px 38px rgba(11, 37, 69, 0.14);
             padding: 8px;
             opacity: 0;
             visibility: hidden;
@@ -310,9 +311,9 @@
             font-weight: 800;
             text-transform: uppercase;
             letter-spacing: 0.6px;
-            color: #97a39c;
+            color: #94a3b8;
             padding: 6px 12px 4px;
-            border-bottom: 1px solid #f1f5f2;
+            border-bottom: 1px solid #f1f5f9;
             margin-bottom: 4px;
         }
 
@@ -324,8 +325,8 @@
 
         .search-bar input {
             border-radius: 50px !important;
-            border: 1.5px solid #e2e9e4 !important;
-            background: #f7faf8 !important;
+            border: 1.5px solid #e2e8f0 !important;
+            background: #f8fafc !important;
             padding: 10px 42px 10px 18px !important;
             font-size: 14px !important;
             transition: all 0.2s ease;
@@ -334,8 +335,8 @@
 
         .search-bar input:focus {
             background: #ffffff !important;
-            border-color: #0b7a3d !important;
-            box-shadow: 0 0 0 3px rgba(11, 122, 61, 0.12);
+            border-color: #0284c7 !important;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
             outline: none;
         }
 
@@ -357,9 +358,9 @@
             left: 0;
             right: 0;
             background: #ffffff;
-            border: 1px solid #e2e9e4;
+            border: 1px solid #e2e8f0;
             border-radius: 12px;
-            box-shadow: 0 14px 34px rgba(6, 36, 23, 0.14);
+            box-shadow: 0 14px 34px rgba(11, 37, 69, 0.14);
             z-index: 1060;
             display: none;
             overflow: hidden;
@@ -370,7 +371,7 @@
             align-items: center;
             gap: 12px;
             padding: 10px 14px;
-            border-bottom: 1px solid #f1f5f2;
+            border-bottom: 1px solid #f1f5f9;
             text-decoration: none !important;
             transition: background 0.15s ease;
         }
@@ -380,7 +381,7 @@
         }
 
         .live-search-item:hover {
-            background: #f7faf8;
+            background: #f8fafc;
         }
 
         .live-search-item img {
@@ -388,13 +389,13 @@
             height: 44px;
             border-radius: 8px;
             object-fit: cover;
-            border: 1px solid #e2e9e4;
+            border: 1px solid #e2e8f0;
         }
 
         .live-search-item-title {
             font-size: 13px;
             font-weight: 600;
-            color: #17261e;
+            color: #0b2545;
             display: block;
             margin-bottom: 2px;
         }
@@ -402,7 +403,7 @@
         .live-search-item-price {
             font-size: 12px;
             font-weight: 700;
-            color: #0b7a3d;
+            color: #0284c7;
         }
 
         /* Header Action Icons */
@@ -411,8 +412,8 @@
             width: 42px;
             height: 42px;
             border-radius: 50%;
-            background: #f7faf8;
-            border: 1px solid #e2e9e4;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
             display: inline-flex !important;
             align-items: center;
             justify-content: center;
@@ -420,15 +421,15 @@
         }
 
         .menu-icon ul li a:hover {
-            background: rgba(11, 122, 61, 0.08);
-            border-color: #0b7a3d;
+            background: rgba(2, 132, 199, 0.08);
+            border-color: #0284c7;
             transform: translateY(-1px);
         }
 
         /* Global Page Hero & Breadcrumb Bar (Matches /products page across all pages) */
         .breadcrumb-area,
         .bms-catalog-hero {
-            background: linear-gradient(135deg, #03150d 0%, #062417 55%, #04391d 100%) !important;
+            background: linear-gradient(135deg, #061630 0%, #0b2545 55%, #13315c 100%) !important;
             padding: 38px 0 34px !important;
             margin-top: 0 !important;
             position: relative;
@@ -444,7 +445,7 @@
             width: 420px;
             height: 420px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(11, 122, 61, 0.22) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(2, 132, 199, 0.22) 0%, transparent 70%);
             top: -180px;
             right: -100px;
             pointer-events: none;
@@ -457,7 +458,7 @@
             width: 300px;
             height: 300px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(22, 163, 48, 0.14) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.14) 0%, transparent 70%);
             bottom: -140px;
             left: 10%;
             pointer-events: none;
@@ -475,7 +476,7 @@
 
         .breadcrumb-area .breadcrumb-item,
         .breadcrumb-area .breadcrumb-item a {
-            color: #cdd7d1 !important;
+            color: #cbd5e1 !important;
             font-size: 13px !important;
             font-weight: 500 !important;
             text-decoration: none !important;
@@ -483,16 +484,16 @@
         }
 
         .breadcrumb-area .breadcrumb-item a:hover {
-            color: #5fd47a !important;
+            color: #38bdf8 !important;
         }
 
         .breadcrumb-area .breadcrumb-item.active {
-            color: #5fd47a !important;
+            color: #38bdf8 !important;
             font-weight: 700 !important;
         }
 
         .breadcrumb-area .breadcrumb-item + .breadcrumb-item::before {
-            color: #65736c !important;
+            color: #64748b !important;
             content: "›" !important;
             font-size: 15px;
             line-height: 1;
@@ -510,23 +511,23 @@
         /* Global Product Card Polish */
         .product-item {
             background: #ffffff;
-            border: 1px solid #ebf1ed;
+            border: 1px solid #edf2f7;
             border-radius: 14px !important;
             overflow: hidden;
             transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 0 2px 10px rgba(6, 36, 23, 0.03);
+            box-shadow: 0 2px 10px rgba(11, 37, 69, 0.03);
             margin-bottom: 24px;
         }
 
         .product-item:hover {
             transform: translateY(-5px);
-            box-shadow: 0 14px 30px rgba(6, 36, 23, 0.1);
-            border-color: #cdd7d1;
+            box-shadow: 0 14px 30px rgba(11, 37, 69, 0.1);
+            border-color: #cbd5e1;
         }
 
         .product-item-image {
             position: relative;
-            background: #f7faf8;
+            background: #f8fafc;
             overflow: hidden;
         }
 
@@ -558,7 +559,7 @@
 
         .product-item-info a {
             font-weight: 600 !important;
-            color: #17261e !important;
+            color: #0b2545 !important;
             display: block;
             margin-bottom: 6px;
             white-space: nowrap;
@@ -567,11 +568,11 @@
         }
 
         .product-item-info a:hover {
-            color: #0b7a3d !important;
+            color: #0284c7 !important;
         }
 
         .product-item-info span {
-            color: #0b7a3d !important;
+            color: #0284c7 !important;
             font-weight: 700 !important;
             font-size: 16px !important;
         }
@@ -581,9 +582,9 @@
             margin-top: 12px;
             padding: 9px 14px;
             border-radius: 8px;
-            border: 1.5px solid #0b7a3d;
-            background: rgba(11, 122, 61, 0.06);
-            color: #0b7a3d;
+            border: 1.5px solid #0284c7;
+            background: rgba(2, 132, 199, 0.06);
+            color: #0284c7;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
@@ -603,7 +604,7 @@
         .cart-sidebar-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(6, 36, 23, 0.55);
+            background: rgba(11, 37, 69, 0.55);
             backdrop-filter: blur(3px);
             z-index: 9998;
             opacity: 0;
@@ -625,7 +626,7 @@
             height: 100vh;
             background: #ffffff;
             z-index: 9999;
-            box-shadow: -10px 0 35px rgba(6, 36, 23, 0.18);
+            box-shadow: -10px 0 35px rgba(11, 37, 69, 0.18);
             display: flex;
             flex-direction: column;
             transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -637,13 +638,13 @@
 
         .cart-sidebar-header {
             padding: 18px 20px;
-            border-bottom: 1px solid #ebf1ed;
+            border-bottom: 1px solid #edf2f7;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: linear-gradient(135deg, #062417 0%, #024d25 100%);
+            background: linear-gradient(135deg, #0b2545 0%, #075985 100%);
             color: #ffffff;
-            box-shadow: inset 0 3px 0 var(--bms-red);
+            box-shadow: inset 0 3px 0 var(--bms-leaf);
         }
 
         .cart-sidebar-header h5 {
@@ -687,7 +688,7 @@
             display: flex;
             gap: 12px;
             padding: 12px 0;
-            border-bottom: 1px solid #f1f5f2;
+            border-bottom: 1px solid #f1f5f9;
             align-items: flex-start;
         }
 
@@ -699,10 +700,10 @@
             width: 68px;
             height: 68px;
             border-radius: 8px;
-            border: 1px solid #e2e9e4;
+            border: 1px solid #e2e8f0;
             object-fit: cover;
             flex-shrink: 0;
-            background: #f7faf8;
+            background: #f8fafc;
         }
 
         .cart-item-details {
@@ -713,7 +714,7 @@
         .cart-item-title {
             font-size: 14px;
             font-weight: 600;
-            color: #17261e;
+            color: #0b2545;
             margin-bottom: 4px;
             display: block;
             text-decoration: none;
@@ -721,7 +722,7 @@
         }
 
         .cart-item-title:hover {
-            color: #0b7a3d;
+            color: #0284c7;
         }
 
         .cart-item-meta {
@@ -735,8 +736,8 @@
             font-size: 11px;
             padding: 2px 8px;
             border-radius: 4px;
-            background: #f1f5f2;
-            color: #48564f;
+            background: #f1f5f9;
+            color: #475569;
             font-weight: 500;
         }
 
@@ -751,7 +752,7 @@
         .cart-qty-control {
             display: inline-flex;
             align-items: center;
-            border: 1px solid #e2e9e4;
+            border: 1px solid #e2e8f0;
             border-radius: 6px;
             overflow: hidden;
             background: #fff;
@@ -761,8 +762,8 @@
             width: 26px;
             height: 26px;
             border: 0;
-            background: #f7faf8;
-            color: #17261e;
+            background: #f8fafc;
+            color: #0b2545;
             font-weight: 600;
             font-size: 14px;
             cursor: pointer;
@@ -770,7 +771,7 @@
         }
 
         .cart-qty-btn:hover {
-            background: #e2e9e4;
+            background: #e2e8f0;
         }
 
         .cart-qty-val {
@@ -778,19 +779,19 @@
             text-align: center;
             font-size: 13px;
             font-weight: 600;
-            color: #17261e;
+            color: #0b2545;
         }
 
         .cart-item-subtotal {
             font-size: 14px;
             font-weight: 700;
-            color: #0b7a3d;
+            color: #0284c7;
         }
 
         .cart-item-remove {
             border: 0;
             background: transparent;
-            color: #97a39c;
+            color: #94a3b8;
             font-size: 18px;
             cursor: pointer;
             padding: 2px 4px;
@@ -803,8 +804,8 @@
 
         .cart-sidebar-footer {
             padding: 16px 20px 20px;
-            border-top: 1px solid #ebf1ed;
-            background: #f7faf8;
+            border-top: 1px solid #edf2f7;
+            background: #f8fafc;
         }
 
         .cart-delivery-zone {
@@ -813,7 +814,7 @@
         .cart-delivery-zone-title {
             font-size: 13px;
             font-weight: 700;
-            color: #2f3d36;
+            color: #334155;
             margin-bottom: 6px;
         }
         .cart-delivery-zone-options {
@@ -827,46 +828,46 @@
             gap: 6px;
             margin: 0;
             padding: 8px 10px;
-            border: 1px solid #dbe5df;
+            border: 1px solid #dbe3ec;
             border-radius: 8px;
             font-size: 12.5px;
-            color: #48564f;
+            color: #475569;
             cursor: pointer;
             background: #fff;
         }
         .cart-zone-option.active {
-            border-color: #0b7a3d;
-            background: #eef8f1;
-            color: #0b7a3d;
+            border-color: #0284c7;
+            background: #f0f9ff;
+            color: #0284c7;
             font-weight: 600;
         }
         .cart-zone-option input {
             margin: 0;
-            accent-color: #0b7a3d;
+            accent-color: #0284c7;
         }
         .cart-calc-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-size: 14px;
-            color: #48564f;
+            color: #475569;
             margin-bottom: 8px;
         }
 
         .cart-calc-row.total {
             font-size: 16px;
             font-weight: 700;
-            color: #17261e;
+            color: #0b2545;
             padding-top: 10px;
             margin-top: 8px;
-            border-top: 1px dashed #cdd7d1;
+            border-top: 1px dashed #cbd5e1;
             margin-bottom: 14px;
         }
 
         .cart-empty-state {
             text-align: center;
             padding: 48px 16px;
-            color: #65736c;
+            color: #64748b;
         }
 
         /* Toast Notification */
@@ -875,13 +876,13 @@
             bottom: 24px;
             left: 50%;
             transform: translateX(-50%) translateY(80px);
-            background: #062417;
+            background: #0b2545;
             color: #ffffff;
             padding: 12px 22px;
             border-radius: 50px;
             font-size: 14px;
             font-weight: 600;
-            box-shadow: 0 10px 30px rgba(6, 36, 23, 0.25);
+            box-shadow: 0 10px 30px rgba(11, 37, 69, 0.25);
             z-index: 10000;
             opacity: 0;
             visibility: hidden;
@@ -908,7 +909,7 @@
             background: var(--bms-grad-primary);
             color: #ffffff;
             border: 0;
-            box-shadow: 0 8px 20px rgba(11, 122, 61, 0.35);
+            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -925,15 +926,15 @@
         }
 
         .bms-back-to-top:hover {
-            background: #035c2d;
+            background: #0369a1;
             transform: translateY(-3px);
         }
 
         /* Footer Redesign */
         .bms-footer-trust {
             background: #ffffff;
-            border-top: 1px solid #e2e9e4;
-            border-bottom: 1px solid #e2e9e4;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
             padding: 28px 0;
         }
 
@@ -948,8 +949,8 @@
             width: 48px;
             height: 48px;
             border-radius: 12px;
-            background: rgba(11, 122, 61, 0.08);
-            color: #0b7a3d;
+            background: rgba(2, 132, 199, 0.08);
+            color: #0284c7;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -960,20 +961,20 @@
         .bms-trust-text h6 {
             font-size: 15px;
             font-weight: 700;
-            color: #062417;
+            color: #0b2545;
             margin: 0 0 2px;
         }
 
         .bms-trust-text p {
             font-size: 13px;
-            color: #65736c;
+            color: #64748b;
             margin: 0;
         }
 
         footer {
-            background: radial-gradient(ellipse at 85% 0%, rgba(22, 163, 48, 0.12) 0%, transparent 55%),
-                        linear-gradient(180deg, #062417 0%, #03150d 100%) !important;
-            color: #cdd7d1;
+            background: radial-gradient(ellipse at 85% 0%, rgba(14, 165, 233, 0.12) 0%, transparent 55%),
+                        linear-gradient(180deg, #0b2545 0%, #061630 100%) !important;
+            color: #cbd5e1;
             padding-top: 55px !important;
             position: relative;
         }
@@ -1013,7 +1014,7 @@
             justify-content: center;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #cdd7d1 !important;
+            color: #cbd5e1 !important;
             transition: all 0.2s ease;
         }
 
@@ -1025,7 +1026,7 @@
         }
 
         footer .main-footer-info p {
-            color: #97a39c !important;
+            color: #94a3b8 !important;
         }
 
         footer .main-footer-quicklinks h6 {
@@ -1035,7 +1036,7 @@
         }
 
         footer .main-footer-quicklinks ul.quicklink li a {
-            color: #97a39c !important;
+            color: #94a3b8 !important;
             transition: all 0.2s ease;
         }
 
@@ -1051,7 +1052,157 @@
 
         footer .copyright-text p,
         footer .copyright-text a {
-            color: #97a39c !important;
+            color: #94a3b8 !important;
+        }
+
+        /* ---------- Mobile / Tablet fixes ---------- */
+        @media (max-width: 991.98px) {
+            /* backdrop-filter turns .header into the containing block for
+               position:fixed children, which clipped the slide-out menu to
+               the header's height. Drop it on small screens. */
+            .header {
+                -webkit-backdrop-filter: none;
+                backdrop-filter: none;
+                background: #ffffff;
+            }
+
+            .header-bottom aside .sidenav {
+                right: 0;
+                max-width: 85vw;
+                overflow-y: auto;
+                z-index: 1100;
+            }
+
+            .header-bottom .overlay {
+                z-index: 1090;
+            }
+
+            .header-bottom .mobile-nav .logo img {
+                max-height: 42px;
+                width: auto;
+            }
+
+            .header-bottom .mobile-nav .menu-icon ul {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                margin: 0;
+                padding: 0;
+            }
+        }
+
+        /* 2 products per row on phones: compact the cards */
+        @media (max-width: 575.98px) {
+            body .bms-pcard,
+            body .bms-wishlist-card {
+                border-radius: 12px;
+            }
+
+            body .bms-pcard-thumb,
+            body .bms-wishlist-thumb {
+                height: 160px;
+            }
+
+            body .bms-pcard-badges {
+                top: 8px;
+                left: 8px;
+                right: 8px;
+            }
+
+            body .bms-pcard-badges span,
+            body .bms-badge-discount,
+            body .bms-badge-tag {
+                font-size: 9.5px;
+                padding: 3px 7px;
+            }
+
+            /* hover-only actions never appear on touch; show them small */
+            body .bms-pcard-actions {
+                opacity: 1;
+                transform: none;
+                bottom: 8px;
+                right: 8px;
+                gap: 6px;
+            }
+
+            body .bms-pcard-icon-btn,
+            body .bms-pcard-act-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 12px;
+            }
+
+            body .bms-pcard-body,
+            body .bms-wishlist-body {
+                padding: 10px;
+            }
+
+            body .bms-pcard-category,
+            body .bms-pcard-cat,
+            body .bms-wishlist-cat {
+                font-size: 10px;
+                margin-bottom: 4px;
+            }
+
+            body .bms-pcard-title,
+            body .bms-wishlist-title {
+                font-size: 13px;
+                min-height: 36px;
+                margin-bottom: 6px;
+            }
+
+            body .bms-pcard-rating {
+                font-size: 10px;
+                margin-bottom: 6px;
+            }
+
+            body .bms-pcard-price-row,
+            body .bms-wishlist-price-row {
+                flex-wrap: wrap;
+                gap: 4px;
+                margin-bottom: 10px;
+            }
+
+            body .bms-pcard-price,
+            body .bms-wishlist-price {
+                font-size: 15px;
+            }
+
+            body .bms-pcard-old-price,
+            body .bms-wishlist-old {
+                font-size: 11px;
+                margin-left: 0;
+            }
+
+            body .bms-pcard-save {
+                font-size: 9.5px;
+                padding: 2px 6px;
+            }
+
+            body .bms-pcard-btn,
+            body .bms-pcard-cart-btn,
+            body .bms-wishlist-cart-btn {
+                padding: 8px 6px;
+                font-size: 12px;
+                gap: 5px;
+            }
+
+            body .bms-pcard:hover {
+                transform: none;
+            }
+
+            /* tighter gutters so two cards fit nicely */
+            body .row:has(> .col-6 > .bms-pcard),
+            body .row:has(> .col-6 > .bms-wishlist-card) {
+                margin-left: -6px;
+                margin-right: -6px;
+            }
+
+            body .row > .col-6:has(> .bms-pcard),
+            body .row > .col-6:has(> .bms-wishlist-card) {
+                padding-left: 6px;
+                padding-right: 6px;
+            }
         }
     </style>
 </head>
@@ -1077,8 +1228,8 @@
         <div class="container">
             <div class="d-flex align-items-center justify-content-between">
                 <div class="d-flex align-items-center" style="gap: 18px;">
-                    <span><i class="fas fa-phone-alt mr-1" style="color: #5fd47a;"></i> Hotline: <a href="tel:+8801732930067">+880 1732-930067</a></span>
-                    <span><i class="far fa-envelope mr-1" style="color: #5fd47a;"></i> <a href="mailto:info@bdmegashop.com">info@bdmegashop.com</a></span>
+                    <span><i class="mr-1 fas fa-phone-alt" style="color: #38bdf8;"></i> Hotline: <a href="tel:+8801732930067">+880 1732-930067</a></span>
+                    <span><i class="mr-1 far fa-envelope" style="color: #38bdf8;"></i> <a href="mailto:info@bdmegashop.com">info@bdmegashop.com</a></span>
                 </div>
                 <div>
                     <span class="bms-topbar-promo">🔥 Nationwide Fast Delivery &amp; Cash on Delivery Available!</span>
@@ -1087,11 +1238,11 @@
                     <a href="{{ url('sale-and-discount') }}">Hot Offers</a>
                     <a href="{{ url('help-and-support') }}">Help &amp; Support</a>
                     @if($loggedCustomer)
-                        <a href="{{ url('customer-dashboard') }}" style="color: #a7e8b6; font-weight: 600;">
-                            <i class="far fa-user mr-1"></i> {{ $loggedCustomer->name ?? 'My Account' }}
+                        <a href="{{ url('customer-dashboard') }}" style="color: #bae6fd; font-weight: 600;">
+                            <i class="mr-1 far fa-user"></i> {{ $loggedCustomer->name ?? 'My Account' }}
                         </a>
                     @else
-                        <a href="{{ url('customer-login') }}" style="color: #a7e8b6; font-weight: 600;">
+                        <a href="{{ url('customer-login') }}" style="color: #bae6fd; font-weight: 600;">
                             Sign In / Register
                         </a>
                     @endif
@@ -1114,16 +1265,16 @@
                             <li><a class="{{ request()->is('products*') ? 'active' : '' }}" href="{{ url('products') }}">Shop</a></li>
                             @if($navCategories->count() > 0)
                             <li class="bms-nav-dropdown">
-                                <a href="{{ url('products') }}">Categories <i class="fas fa-chevron-down ml-1" style="font-size: 11px;"></i></a>
+                                <a href="{{ url('products') }}">Categories <i class="ml-1 fas fa-chevron-down" style="font-size: 11px;"></i></a>
                                 <div class="bms-nav-dropdown-menu">
                                     @foreach($navCategories as $navCat)
                                         <div class="bms-nav-cat-item">
                                             <a href="{{ url('products?category=' . $navCat->id) }}">
-                                                <span><i class="fas fa-folder-open mr-2" style="color: #65736c; font-size: 12px;"></i>{{ $navCat->title }}</span>
+                                                <span><i class="mr-2 fas fa-folder-open" style="color: #64748b; font-size: 12px;"></i>{{ $navCat->title }}</span>
                                                 @if($navCat->subCategories && $navCat->subCategories->count() > 0)
-                                                    <i class="fas fa-chevron-right" style="font-size: 10px; color: #0b7a3d;"></i>
+                                                    <i class="fas fa-chevron-right" style="font-size: 10px; color: #0284c7;"></i>
                                                 @else
-                                                    <i class="fas fa-angle-right" style="font-size: 11px; color: #cdd7d1;"></i>
+                                                    <i class="fas fa-angle-right" style="font-size: 11px; color: #cbd5e1;"></i>
                                                 @endif
                                             </a>
                                             @if($navCat->subCategories && $navCat->subCategories->count() > 0)
@@ -1132,7 +1283,7 @@
                                                     @foreach($navCat->subCategories as $subCat)
                                                         <a href="{{ url('products?category=' . $navCat->id . '&sub_category=' . $subCat->id) }}">
                                                             <span>{{ $subCat->title }}</span>
-                                                            <i class="fas fa-angle-right" style="font-size: 11px; color: #97a39c;"></i>
+                                                            <i class="fas fa-angle-right" style="font-size: 11px; color: #94a3b8;"></i>
                                                         </a>
                                                     @endforeach
                                                 </div>
@@ -1155,8 +1306,8 @@
                                 <button type="submit" class="search-submit-btn" title="Search">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 20.414 20.414">
                                         <g transform="translate(1 1)">
-                                            <ellipse cx="8.158" cy="8" rx="8.158" ry="8" fill="none" stroke="#17261e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-                                            <line x1="3.569" y1="3.5" transform="translate(14.431 14.5)" fill="none" stroke="#17261e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                                            <ellipse cx="8.158" cy="8" rx="8.158" ry="8" fill="none" stroke="#0b2545" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                                            <line x1="3.569" y1="3.5" transform="translate(14.431 14.5)" fill="none" stroke="#0b2545" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
                                         </g>
                                     </svg>
                                 </button>
@@ -1164,14 +1315,14 @@
                             <div class="live-search-dropdown" id="bmsLiveSearchDropdown"></div>
                         </div>
 
-                        <div class="menu-icon ml-auto">
+                        <div class="ml-auto menu-icon">
                             <ul>
                                 <li>
                                     <a href="{{ Auth::guard('customer')->check() ? url('customer-dashboard?tab=wishlist') : url('customer-login') }}" title="My Wishlist">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewBox="0 0 22 20">
                                             <g transform="translate(1 1)">
                                                 <path d="M20.007,4.59a5.148,5.148,0,0,0-7.444,0L11.548,5.636,10.534,4.59a5.149,5.149,0,0,0-7.444,0,5.555,5.555,0,0,0,0,7.681L4.1,13.317,11.548,21l7.444-7.681,1.014-1.047a5.553,5.553,0,0,0,0-7.681Z"
-                                                    transform="translate(-1.549 -2.998)" fill="#fff" stroke="#17261e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                                                    transform="translate(-1.549 -2.998)" fill="#fff" stroke="#0b2545" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
                                             </g>
                                         </svg>
                                         <span class="heart wishlist-badge-count">{{ $wishlistCount }}</span>
@@ -1181,10 +1332,10 @@
                                     <a href="javascript:void(0)" onclick="openCartSidebar()" title="Shopping Cart">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 22 22">
                                             <g transform="translate(-1524 -89)">
-                                                <ellipse cx="0.909" cy="0.952" rx="0.909" ry="0.952" transform="translate(1531.364 108.095)" fill="none" stroke="#17261e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-                                                <ellipse cx="0.909" cy="0.952" rx="0.909" ry="0.952" transform="translate(1541.364 108.095)" fill="none" stroke="#17261e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                                                <ellipse cx="0.909" cy="0.952" rx="0.909" ry="0.952" transform="translate(1531.364 108.095)" fill="none" stroke="#0b2545" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                                                <ellipse cx="0.909" cy="0.952" rx="0.909" ry="0.952" transform="translate(1541.364 108.095)" fill="none" stroke="#0b2545" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
                                                 <path d="M1,1H4.636L7.073,13.752a1.84,1.84,0,0,0,1.818,1.533h8.836a1.84,1.84,0,0,0,1.818-1.533L21,5.762H5.545"
-                                                    transform="translate(1524 89)" fill="none" stroke="#17261e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                                                    transform="translate(1524 89)" fill="none" stroke="#0b2545" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
                                             </g>
                                         </svg>
                                         <span class="cart cart-badge-count">{{ $initialCartQty }}</span>
@@ -1212,7 +1363,7 @@
                         <div class="close-mobile-menu">
                             <a href="javascript:void(0)" id="menu-close" class="closebtn" onclick="closeNav()">&times;</a>
                         </div>
-                        <div class="search-bar mb-3">
+                        <div class="mb-3 search-bar">
                             <form action="{{ url('products') }}" method="GET">
                                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Search products...">
                                 <button type="submit" class="search-submit-btn">
@@ -1229,10 +1380,10 @@
                                         {{ $navCat->title }}
                                     </a>
                                     @if($navCat->subCategories && $navCat->subCategories->count() > 0)
-                                        <div style="padding-left: 16px; border-left: 2px solid #e2e9e4; margin-left: 10px;">
+                                        <div style="padding-left: 16px; border-left: 2px solid #e2e8f0; margin-left: 10px;">
                                             @foreach($navCat->subCategories as $subCat)
                                                 <a href="{{ url('products?category=' . $navCat->id . '&sub_category=' . $subCat->id) }}"
-                                                   style="display: block; font-size: 13px; padding: 4px 8px; color: #65736c;">
+                                                   style="display: block; font-size: 13px; padding: 4px 8px; color: #64748b;">
                                                     &bull; {{ $subCat->title }}
                                                 </a>
                                             @endforeach
@@ -1262,7 +1413,7 @@
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="18" viewBox="0 0 22 20">
                                             <g transform="translate(1 1)">
                                                 <path d="M20.007,4.59a5.148,5.148,0,0,0-7.444,0L11.548,5.636,10.534,4.59a5.149,5.149,0,0,0-7.444,0,5.555,5.555,0,0,0,0,7.681L4.1,13.317,11.548,21l7.444-7.681,1.014-1.047a5.553,5.553,0,0,0,0-7.681Z"
-                                                    transform="translate(-1.549 -2.998)" fill="#fff" stroke="#17261e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                                                    transform="translate(-1.549 -2.998)" fill="#fff" stroke="#0b2545" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
                                             </g>
                                         </svg>
                                         <span class="heart wishlist-badge-count">{{ $wishlistCount }}</span>
@@ -1272,10 +1423,10 @@
                                     <a href="javascript:void(0)" onclick="openCartSidebar()">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 22 22">
                                             <g transform="translate(-1524 -89)">
-                                                <ellipse cx="0.909" cy="0.952" rx="0.909" ry="0.952" transform="translate(1531.364 108.095)" fill="none" stroke="#17261e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
-                                                <ellipse cx="0.909" cy="0.952" rx="0.909" ry="0.952" transform="translate(1541.364 108.095)" fill="none" stroke="#17261e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                                                <ellipse cx="0.909" cy="0.952" rx="0.909" ry="0.952" transform="translate(1531.364 108.095)" fill="none" stroke="#0b2545" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                                                <ellipse cx="0.909" cy="0.952" rx="0.909" ry="0.952" transform="translate(1541.364 108.095)" fill="none" stroke="#0b2545" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
                                                 <path d="M1,1H4.636L7.073,13.752a1.84,1.84,0,0,0,1.818,1.533h8.836a1.84,1.84,0,0,0,1.818-1.533L21,5.762H5.545"
-                                                    transform="translate(1524 89)" fill="none" stroke="#17261e" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                                                    transform="translate(1524 89)" fill="none" stroke="#0b2545" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
                                             </g>
                                         </svg>
                                         <span class="cart cart-badge-count">{{ $initialCartQty }}</span>
@@ -1311,7 +1462,7 @@
         <div class="cart-sidebar-header">
             <h5>
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                    stroke="#5fd47a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="9" cy="21" r="1"></circle>
                     <circle cx="20" cy="21" r="1"></circle>
                     <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
@@ -1352,13 +1503,13 @@
             </div>
             <div class="cart-calc-row total">
                 <span>Total Payable</span>
-                <span id="cartTotalAmount" style="color: #0b7a3d;">BDT 0.00</span>
+                <span id="cartTotalAmount" style="color: #0284c7;">BDT 0.00</span>
             </div>
             <div class="d-flex" style="gap: 10px;">
                 <button type="button" class="btn btn-outline-danger w-50" onclick="clearCart()" style="padding: 11px 12px; font-size: 13px; border-radius: 8px;">
                     Clear Bag
                 </button>
-                <a href="{{ url('checkout') }}" class="btn bg-primary w-50 text-center" style="padding: 11px 12px; font-size: 13px; color: #fff; border-radius: 8px; font-weight: 600;">
+                <a href="{{ url('checkout') }}" class="text-center btn bg-primary w-50" style="padding: 11px 12px; font-size: 13px; color: #fff; border-radius: 8px; font-weight: 600;">
                     Checkout Now
                 </a>
             </div>
@@ -1368,7 +1519,7 @@
 
     <!-- Toast Notification -->
     <div class="bms-toast" id="bmsToast">
-        <i class="fas fa-check-circle" style="color: #4ade80;"></i>
+        <i class="fas fa-check-circle" style="color: #38bdf8;"></i>
         <span id="bmsToastText">Added to bag!</span>
     </div>
 
@@ -1435,9 +1586,9 @@
                         <p class="mt-3">
                             BD Mega Shop offers quality products at affordable prices with trusted service, fast delivery, genuine items, and customer satisfaction across Bangladesh.
                         </p>
-                        <div class="mt-3" style="font-size: 13px; color: #cdd7d1;">
-                            <div><i class="fas fa-phone-alt mr-2" style="color: #5fd47a;"></i> +880 1732-930067</div>
-                            <div class="mt-1"><i class="far fa-envelope mr-2" style="color: #5fd47a;"></i> info@bdmegashop.com</div>
+                        <div class="mt-3" style="font-size: 13px; color: #cbd5e1;">
+                            <div><i class="mr-2 fas fa-phone-alt" style="color: #38bdf8;"></i> +880 1732-930067</div>
+                            <div class="mt-1"><i class="mr-2 far fa-envelope" style="color: #38bdf8;"></i> info@bdmegashop.com</div>
                         </div>
                     </div>
                 </div>
@@ -1480,11 +1631,11 @@
             </div>
             <div class="row">
                 <div class="col-lg-12">
-                    <div class="copyright d-flex justify-content-between align-items-center flex-wrap">
-                        <div class="copyright-text order-2 order-lg-1">
+                    <div class="flex-wrap copyright d-flex justify-content-between align-items-center">
+                        <div class="order-2 copyright-text order-lg-1">
                             <p>&copy; {{ date('Y') }}. Design and Developed by <a href="{{ url('/') }}">BD Mega Shop</a></p>
                         </div>
-                        <div class="copyright-links order-1 order-lg-2">
+                        <div class="order-1 copyright-links order-lg-2">
                             <a href="javascript:void(0)" class="ml-0"><i class="fab fa-facebook-f"></i></a>
                             <a href="javascript:void(0)"><i class="fab fa-twitter"></i></a>
                             <a href="javascript:void(0)"><i class="fab fa-youtube"></i></a>
@@ -1562,8 +1713,8 @@
             if (!data.items || data.items.length === 0) {
                 body.html(
                     '<div class="cart-empty-state">' +
-                        '<i class="fas fa-shopping-bag mb-3" style="font-size: 38px; color: #cdd7d1;"></i>' +
-                        '<h6 style="color: #2f3d36; font-weight: 700;">Your shopping bag is empty</h6>' +
+                        '<i class="mb-3 fas fa-shopping-bag" style="font-size: 38px; color: #cbd5e1;"></i>' +
+                        '<h6 style="color: #334155; font-weight: 700;">Your shopping bag is empty</h6>' +
                         '<p class="mb-3" style="font-size: 13px;">Explore our catalog and add your favorite products.</p>' +
                         '<a href="{{ url("products") }}" class="btn btn-sm bg-primary" style="color:#fff;">Shop Products</a>' +
                     '</div>'
@@ -1716,7 +1867,7 @@
                                     '</div>' +
                                 '</a>';
                         });
-                        html += '<a href="{{ url("products") }}?search=' + encodeURIComponent(q) + '" class="d-block text-center py-2 bg-light font-weight-bold" style="font-size: 12px; color: #0b7a3d;">View all results &rarr;</a>';
+                        html += '<a href="{{ url("products") }}?search=' + encodeURIComponent(q) + '" class="py-2 text-center d-block bg-light font-weight-bold" style="font-size: 12px; color: #0284c7;">View all results &rarr;</a>';
                         searchDropdown.html(html).show();
                     });
                 }, 220);

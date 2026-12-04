@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"></head>
-<body style="margin:0; padding:0; background:#f3f4f6; font-family: Arial, Helvetica, sans-serif; color:#17261e;">
+<body style="margin:0; padding:0; background:#f3f4f6; font-family: Arial, Helvetica, sans-serif; color:#0b2545;">
 <table width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6; padding:24px 0;">
     <tr>
         <td align="center">
             <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff; border-radius:8px; overflow:hidden;">
                 <tr>
-                    <td style="background:#065f46; color:#ffffff; padding:20px 24px;">
+                    <td style="background:#0b2545; color:#ffffff; padding:20px 24px;">
                         <h2 style="margin:0;">Thank you for your order!</h2>
                         <p style="margin:6px 0 0;">Order <strong>{{ $order->order_number }}</strong> has been placed successfully.</p>
                     </td>
@@ -18,10 +18,10 @@
                         <p>We have received your order and will contact you shortly to confirm delivery. Your invoice is attached to this email as a PDF.</p>
 
                         <table width="100%" cellpadding="6" cellspacing="0" style="border-collapse:collapse; font-size:14px;">
-                            <tr style="background:#f0fdf4;">
-                                <th align="left" style="border-bottom:1px solid #d1fae5;">Product</th>
-                                <th align="right" style="border-bottom:1px solid #d1fae5;">Qty</th>
-                                <th align="right" style="border-bottom:1px solid #d1fae5;">Total</th>
+                            <tr style="background:#f0f9ff;">
+                                <th align="left" style="border-bottom:1px solid #bae6fd;">Product</th>
+                                <th align="right" style="border-bottom:1px solid #bae6fd;">Qty</th>
+                                <th align="right" style="border-bottom:1px solid #bae6fd;">Total</th>
                             </tr>
                             @foreach($order->orderProducts as $item)
                                 <tr>

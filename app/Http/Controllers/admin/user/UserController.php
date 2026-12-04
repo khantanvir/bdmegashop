@@ -27,6 +27,10 @@ class UserController extends Controller{
         $data['page_title'] = 'UKMC | Edit User';
         $data['role_list'] = Utility::roles();
         $data['user_data'] = User::where('id',$id)->first();
+        if(!$data['user_data']){
+            Session::flash('error','User Not Found');
+            return redirect('all-user');
+        }
         return view('admin.user.edit-user',$data);
     }
     public function add_user_data_post(Request $request){

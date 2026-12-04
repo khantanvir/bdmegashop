@@ -43,6 +43,10 @@ class BlogController extends Controller
         ]);
         if($request->blog_category_id){
             $topic = BlogCategory::where('id',$request->blog_category_id)->first();
+            if(!$topic){
+                Session::flash('error','Blog Category Not Found');
+                return redirect()->back();
+            }
         }else{
             $topic = new BlogCategory();
         }
@@ -106,6 +110,10 @@ class BlogController extends Controller
         ]);
         if($request->blog_id){
             $blog = Blog::where('id',$request->blog_id)->first();
+            if(!$blog){
+                Session::flash('error','Blog Not Found');
+                return redirect()->back();
+            }
             $blog->slug = $request->slug;
         }else{
             $blog = new Blog();

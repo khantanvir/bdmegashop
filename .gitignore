@@ -16,12 +16,14 @@ public/js/filament
 .env
 .env.old
 .env.backup
+.htaccess
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml
 npm-debug.log
 yarn-error.log
 composer.lock
+public/web/images
 public/web/images/awarding/logo
 public/web/images/main/banner
 public/web/images/whyukmc/pic
